@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zotiak — Brent Waters builds working systems</title>
+<meta name="description" content="Brent Waters builds working systems: AI agents on ICP, small hardware, statistical instruments. Consulting on an initial fee plus milestone payments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0F1418; --panel:#141B21; --ink:#EDE8DE; --muted:#9AA5AE;
+    --line:#232D36; --accent:#E8A24A;
+    --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+    --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    --step-0:clamp(1rem,.95rem + .3vw,1.125rem);
+    --step-1:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+    --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.4rem);
+    --step-3:clamp(2.4rem,1.6rem + 4.4vw,5.2rem);
+    --space:clamp(2.5rem,1.6rem + 3.4vw,5rem);
+    --radius:2px;
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font:var(--step-0)/1.62 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
+  h1{font-size:var(--step-3);font-weight:700;letter-spacing:-.04em}
+  h2{font-size:var(--step-2)}
+  p{margin:0;max-width:62ch;text-wrap:pretty}
+  .wrap{width:min(1140px,100% - 3rem);margin-inline:auto}
+
+  /* one atmospheric layer */
+  .field{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 520px at 78% -10%, rgba(232,162,74,.10), transparent 62%),
+      linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px) 0 0/96px 96px,
+      linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px) 0 0/96px 96px;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%)}
+  main,header,footer{position:relative;z-index:1}
+
+  header{padding-block:1.6rem;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem}
+  .mark{font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:.95rem}
+  nav{display:flex;gap:1.6rem;font-size:.92rem;color:var(--muted)}
+  nav a{text-decoration:none;padding-block:.4rem}
+  nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+  .hero{padding-block:clamp(3.5rem,2rem + 7vw,7.5rem) var(--space)}
+  .hero h1{max-width:19ch}
+  .hero .lede{margin-top:1.8rem;font-size:var(--step-1);line-height:1.45;color:var(--ink);max-width:44ch}
+  .hero .sub{margin-top:1.1rem;color:var(--muted);max-width:52ch}
+  .act{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+  .btn{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1.3rem;
+    background:var(--accent);color:#14100A;text-decoration:none;font-weight:600;
+    border-radius:var(--radius);font-family:var(--body)}
+  .btn:hover{background:#f0b164}
+  .quiet{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .quiet:hover{color:var(--ink);border-color:var(--muted)}
+
+  /* signature: the index readout */
+  .index{border-top:1px solid var(--line);margin-top:var(--space)}
+  .index-cap{display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;color:var(--muted);
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+  .row{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,3fr) auto;gap:.5rem 2rem;
+    align-items:start;padding-block:1.35rem;border-top:1px solid var(--line)}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row h3{font-size:1.05rem;font-weight:500;letter-spacing:-.01em;padding-top:.1rem}
+  .row p{color:var(--muted);font-size:.95rem;line-height:1.55;max-width:48ch}
+  .state{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
+  .state[data-s="live"] .dot{background:var(--accent)}
+  .state[data-s="live"]{color:var(--ink)}
+
+  section.band{padding-block:var(--space)}
+  section,footer{scroll-margin-top:4.5rem}
+  .band h2{margin-bottom:1.6rem;max-width:22ch}
+  .steps{display:grid;gap:2.2rem;grid-template-columns:repeat(3,1fr);margin-top:2.6rem}
+  .step{border-top:1px solid var(--line);padding-top:1.1rem}
+  .step .n{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.12em}
+  .step h3{margin-top:.7rem;font-size:1.08rem}
+  .step p{margin-top:.55rem;color:var(--muted);font-size:.95rem}
+  .note{margin-top:2.2rem;color:var(--muted);font-size:.9rem;max-width:66ch;border-left:2px solid var(--line);padding-left:1rem}
+
+  .about{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,1rem + 3vw,4rem);align-items:start}
+  .about p+p{margin-top:1rem}
+  .about .aside{border-left:1px solid var(--line);padding-left:1.6rem;color:var(--muted);font-size:.95rem}
+  .aside dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:1.2rem}
+  .aside dd{margin:.3rem 0 0;color:var(--ink)}
+
+  .contact{border-top:1px solid var(--line);padding-block:var(--space)}
+  .contact h2{max-width:24ch}
+  .contact p{margin-top:1rem;color:var(--muted)}
+  .contact .act{margin-top:2rem}
+  footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.86rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  .reveal{animation:reveal .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes reveal{from{opacity:0;transform:translateY(18px)}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
+
+  @media (max-width:768px){
+    .row{grid-template-columns:1fr auto;gap:.4rem 1rem}
+    .row p{grid-column:1/-1}
+    .steps{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr}
+    .about .aside{border-left:0;border-top:1px solid var(--line);padding:1.4rem 0 0}
+    nav{gap:1rem;font-size:.85rem}
+    .bar{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">ZOTIAK</div>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1 class="reveal" style="--i:0">I build working systems, not decks.</h1>
+    <p class="lede reveal" style="--i:1">AI agents that run on the Internet Computer, small devices that do one job well, and instruments that tell you whether a pattern is real.</p>
+    <p class="sub reveal" style="--i:2">One project at a time. You see something running before the invoices get serious.</p>
+    <div class="act reveal" style="--i:3">
+      <a class="btn" href="#contact">Start a conversation</a>
+      <a class="quiet" href="#work">See what's built</a>
+    </div>
+  </div>
+
+  <section id="work" class="wrap" aria-labelledby="work-h">
+    <h2 id="work-h" style="max-width:20ch">Everything here is mine, and most of it is running.</h2>
+    <div class="index">
+      <div class="index-cap"><span>System</span><span>State</span></div>
+
+      <div class="row">
+        <h3>Tia — AI executive assistant</h3>
+        <p>A full agent with persona, memory tiers and a scripture system, moved from a local Python app onto the Internet Computer: Rust canisters, a Flask bridge and a React front end.</p>
+        <div class="state" data-s="live"><span class="dot"></span>Pilot</div>
+      </div>
+
+      <div class="row">
+        <h3>KBOT</h3>
+        <p>On-chain agent tooling with two canisters deployed to ICP mainnet.</p>
+        <div class="state" data-s="live"><span class="dot"></span>Live</div>
+      </div>
+
+      <div class="row">
+        <h3>Structure</h3>
+        <p>A text instrument that measures letter frequency, word length, vocabulary growth and Zipf's law against a scramble control. If a measure survives scrambling, it was measuring the alphabet, not the text.</p>
+        <div class="state" data-s="live"><span class="dot"></span>Working</div>
+      </div>
+
+      <div class="row">
+        <h3>Contractors Assistant</h3>
+        <p>Missed calls answered by text within seconds, aimed at builders and trades who lose work to voicemail.</p>
+        <div class="state"><span class="dot"></span>Designed</div>
+      </div>
+
+      <div class="row">
+        <h3>Breath and cold</h3>
+        <p>A pocket device that paces physiological sighing and times cold exposure against the actual water temperature, with a probe instead of a guess.</p>
+        <div class="state"><span class="dot"></span>Specced</div>
+      </div>
+
+      <div class="row">
+        <h3>Magnetic track</h3>
+        <p>A desk toy: laser-cut track, sealed cars, no batteries, raced by moving a magnet under the glass.</p>
+        <div class="state"><span class="dot"></span>Concept</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap band">
+    <h2>Paid for what lands, not for hours.</h2>
+    <p style="color:var(--muted)">Most projects go wrong in the scope, not the code. This is built to find that early and keep it small.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>A short discovery</h3><p>Paid up front and fixed. We look at what you already have, what it costs to keep, and whether the thing should exist at all.</p></div>
+      <div class="step"><div class="n">02</div><h3>Milestones you can hold</h3><p>Each one names what will exist at the end of it. If it can't be described that way, it isn't a milestone.</p></div>
+      <div class="step"><div class="n">03</div><h3>Payment on delivery</h3><p>You pay as each milestone lands. No milestone, no invoice.</p></div>
+    </div>
+    <p class="note">Discovery and milestone rates are set per project. Bring me the thing that has been sitting half-finished and we'll start there.</p>
+  </section>
+
+  <section id="about" class="wrap band">
+    <div class="about">
+      <div>
+        <h2>About</h2>
+        <p style="margin-top:1.4rem">I'm Brent Waters. I've spent my working life on the shape of a product rather than the syntax: what the architecture should be, which build stack survives contact with real users, and where the decision points actually sit.</p>
+        <p>The coding is done with AI as the implementer, which means I can carry a system from an idea to something deployed in weeks instead of quarters — and I know exactly where that approach fails, because I've watched it fail and rebuilt around it.</p>
+        <p>Recent work: user management and payment systems on CRUD apps, agent memory on the Internet Computer, and an instrument built to kill my own favourite hypothesis.</p>
+      </div>
+      <div class="aside">
+        <dl style="margin:0">
+          <dt>Based</dt><dd>United States · remote</dd>
+          <dt>Working on</dt><dd>AI agents, on-chain apps, small hardware</dd>
+          <dt>Engagement</dt><dd>One project at a time</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Tell me the thing you keep not finishing.</h2>
+      <p>One paragraph is enough: what it is, who it's for, and what's already built. I'll reply with whether I'm the right person and what the first milestone would be.</p>
+      <div class="act">
+        <a class="btn" href="mailto:blindmobius@googlemail.com?subject=Project%20enquiry">Email Brent</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.4rem">
+    <span>Zotiak · Brent Waters</span>
+    <span>Built with AI, checked by hand.</span>
+  </div>
+</footer>
+</body>
+</html>
