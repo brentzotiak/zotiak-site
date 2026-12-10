@@ -1,8 +1,25 @@
-# Zotiak.Ai — design plan (2026-12-10)
+# Zotiak.Ai — design notes (deployed 2026-12-10)
 
-- **Subject:** Brent Waters, who builds working systems — AI agents on ICP, small hardware, statistical instruments — and takes consulting on an initial fee plus milestone payments. Visitor: someone with a job that needs building (small business, startup, recruiter). Single job: start a conversation about a project.
-- **Palette:** ground #0F1418 (blue-pulled black), panel #141B21, ink #EDE8DE (warm bone), muted #9AA5AE, line #232D36, accent #E8A24A (instrument amber) used only for status marks and the one button.
-- **Type:** display Space Grotesk 500/700 (technical, retro-futurist, matches his Moebius/space material); body IBM Plex Sans 400/500; mono IBM Plex Mono for status labels only.
-- **Layout / signature:** left-aligned, wide margins, one atmospheric layer (fine grid + radial glow behind hero). The signature is the *index strip*: his systems listed as an instrument readout with honest status marks (LIVE / PILOT / SPEC / CONCEPT) — no invented numbers.
-- **Motion:** one hero cascade only.
-- Removed before build: no eyebrow labels above sections, no arrow on every link, no card grid.
+Deployed page: the "work order" version — one self-contained `index.html`, no build step.
+
+- **Subject:** Zotiak.Ai as Brent's work showcase *and* consulting front door. Visitor: a small
+  business owner or ops lead with one expensive manual job; secondary reader: a hiring manager or
+  peer checking that the work is real. One job of the page: send one email describing that job.
+- **Signature:** the hero is a physical work order — paper ticket, punched edge, line items
+  01–04 and a red rubber stamp "PAID ON DELIVERY". The pricing model (fixed initial fee, then
+  payment on delivery per milestone) is the page's main idea, so it is an object, not a table.
+- **Palette:** ground `#EAE9E2`, panel `#F7F6EF`, ink `#1B1E19`, muted `#545A51`, line `#C9C9BC`,
+  accent `#A8341B` (stamp red; buttons, links, the stamp only).
+- **Type:** Bricolage Grotesque (display), Public Sans (body), IBM Plex Mono (ticket numbers and
+  data labels only). Google Fonts, system fallbacks.
+- **Layout:** left-aligned, 1160 px max; hero two columns; hairline-ruled project rows; one
+  inverted ink band for "Tell me the job". Breakpoints at 960 px and 680 px.
+- **Motion:** one hero cascade plus the stamp landing; `prefers-reduced-motion` disables it.
+- **Copy rules:** no employer claims, no invented clients or statistics; project stages stated
+  honestly (working demo / canisters live / demo ready). Prices on the page are the starting
+  numbers agreed with Brent and remain editable in the four ticket lines.
+- Contact: `brent.zotiak@gmail.com`.
+
+An earlier dark "systems register" design (six systems with LIVE/PILOT/SPECCED/CONCEPT markers)
+was deployed before this version; it is preserved in history at commit `1e7d364` and can be
+restored if preferred.

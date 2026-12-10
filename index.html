@@ -1,233 +1,469 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zotiak — Brent Waters builds working systems</title>
-<meta name="description" content="Brent Waters builds working systems: AI agents on ICP, small hardware, statistical instruments. Consulting on an initial fee plus milestone payments.">
+<title>Zotiak.Ai — Working AI systems, delivered in milestones</title>
+<meta name="description" content="Zotiak.Ai is Brent Waters' one-person AI studio: assistants, automations and internal tools built for one specific job. An initial fee to scope it, then payment on delivery, milestone by milestone.">
+<meta property="og:title" content="Zotiak.Ai — Working AI systems, delivered in milestones">
+<meta property="og:description" content="Assistants, automations and internal tools that take over a job your team does by hand. Scoped in a week, paid as each milestone lands.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EAE9E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B1E19'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6EF' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ground:#0F1418; --panel:#141B21; --ink:#EDE8DE; --muted:#9AA5AE;
-    --line:#232D36; --accent:#E8A24A;
-    --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
-    --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-    --step-0:clamp(1rem,.95rem + .3vw,1.125rem);
-    --step-1:clamp(1.25rem,1.1rem + .6vw,1.5rem);
-    --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.4rem);
-    --step-3:clamp(2.4rem,1.6rem + 4.4vw,5.2rem);
-    --space:clamp(2.5rem,1.6rem + 3.4vw,5rem);
-    --radius:2px;
-    --ease-out:cubic-bezier(.16,1,.3,1);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--ground);color:var(--ink);font:var(--step-0)/1.62 var(--body);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance}
-  h1{font-size:var(--step-3);font-weight:700;letter-spacing:-.04em}
-  h2{font-size:var(--step-2)}
-  p{margin:0;max-width:62ch;text-wrap:pretty}
-  .wrap{width:min(1140px,100% - 3rem);margin-inline:auto}
+:root{
+  --ground:#EAE9E2;
+  --panel:#F7F6EF;
+  --ink:#1B1E19;
+  --soft:#3A4038;
+  --muted:#545A51;
+  --line:#C9C9BC;
+  --accent:#A8341B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --step0:clamp(1rem,.96rem + .2vw,1.06rem);
+  --step2:clamp(1.55rem,1.3rem + 1vw,2.15rem);
+  --step3:clamp(2.55rem,1.45rem + 3.9vw,4.35rem);
+  --gap:clamp(3rem,2rem + 4vw,5.5rem);
+  --radius:4px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font:var(--step0)/1.65 var(--body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance;margin:0}
+p{max-width:66ch;text-wrap:pretty}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.start :focus-visible,.site :focus-visible{outline-color:var(--accent)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--panel);padding:.7rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
 
-  /* one atmospheric layer */
-  .field{position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(900px 520px at 78% -10%, rgba(232,162,74,.10), transparent 62%),
-      linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px) 0 0/96px 96px,
-      linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px) 0 0/96px 96px;
-    mask-image:linear-gradient(to bottom,#000 0%,#000 62%,transparent 100%)}
-  main,header,footer{position:relative;z-index:1}
+/* ---------- header ---------- */
+.site{position:sticky;top:0;z-index:20;background:rgba(234,233,226,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.95rem}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.035em;font-size:1.15rem;text-decoration:none;line-height:1}
+.mark span{color:var(--accent)}
+.links{display:flex;align-items:center;gap:clamp(1rem,2.4vw,1.9rem)}
+.links a:not(.btn){color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500;padding-block:.35rem}
+.links a:not(.btn):hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:.8rem 1.15rem;min-height:46px;border-radius:3px;border:1px solid transparent;transition:background .18s ease,transform .18s ease}
+.btn:hover{background:#8D2A15}
+.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.5rem .9rem;min-height:44px;font-size:.87rem}
+.link-quiet{color:var(--ink);font-weight:600;text-decoration:none;box-shadow:inset 0 -1px 0 var(--ink);padding-bottom:2px}
+.link-quiet:hover{color:var(--accent);box-shadow:inset 0 -1px 0 var(--accent)}
 
-  header{padding-block:1.6rem;border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem}
-  .mark{font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:.95rem}
-  nav{display:flex;gap:1.6rem;font-size:.92rem;color:var(--muted)}
-  nav a{text-decoration:none;padding-block:.4rem}
-  nav a:hover,nav a:focus-visible{color:var(--ink)}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(27,30,25,.10) 1px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 92%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 92%);
+  opacity:.55;
+}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4.5rem);align-items:start;padding-block:clamp(2.8rem,6vw,5rem) clamp(3rem,6vw,5.2rem)}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:500;color:var(--muted);margin:0 0 1.15rem}
+.kicker::before{content:"";width:24px;height:1px;background:var(--ink);opacity:.55}
+h1{font-size:var(--step3);letter-spacing:-.04em;line-height:1;margin-bottom:1.35rem;max-width:15ch}
+.hero-lede{font-size:clamp(1.02rem,.97rem + .35vw,1.16rem);color:var(--soft);max-width:47ch;margin:0 0 1.9rem}
+.actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
 
-  .hero{padding-block:clamp(3.5rem,2rem + 7vw,7.5rem) var(--space)}
-  .hero h1{max-width:19ch}
-  .hero .lede{margin-top:1.8rem;font-size:var(--step-1);line-height:1.45;color:var(--ink);max-width:44ch}
-  .hero .sub{margin-top:1.1rem;color:var(--muted);max-width:52ch}
-  .act{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
-  .btn{display:inline-flex;align-items:center;min-height:46px;padding:.7rem 1.3rem;
-    background:var(--accent);color:#14100A;text-decoration:none;font-weight:600;
-    border-radius:var(--radius);font-family:var(--body)}
-  .btn:hover{background:#f0b164}
-  .quiet{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
-  .quiet:hover{color:var(--ink);border-color:var(--muted)}
+/* ---------- work order ticket ---------- */
+.ticket{
+  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.35rem 1.2rem;
+  box-shadow:0 30px 46px -38px rgba(27,30,25,.55),0 2px 0 rgba(255,255,255,.6) inset;
+}
+.ticket::before{
+  content:"";position:absolute;left:0;right:0;top:53px;border-top:1px dashed var(--line);
+}
+.punch{
+  position:absolute;left:-1px;top:0;bottom:0;width:13px;border-radius:var(--radius) 0 0 var(--radius);
+  background-image:radial-gradient(circle at 6px 13px,var(--ground) 4.5px,transparent 5px);
+  background-size:13px 26px;background-repeat:repeat-y;
+}
+.punch.right{left:auto;right:-1px;border-radius:0 var(--radius) var(--radius) 0}
+.ticket-head{display:flex;justify-content:space-between;gap:.5rem;font:500 .66rem/1.2 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding-bottom:.55rem}
+.ticket-kicker{font:600 .72rem/1 var(--body);letter-spacing:.02em;color:var(--muted);margin:1.05rem 0 .4rem;text-transform:uppercase}
+.ticket-title{font-family:var(--display);font-size:clamp(1.3rem,1.15rem + .5vw,1.62rem);font-weight:600;letter-spacing:-.025em;line-height:1.14;margin:0 0 1rem}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:baseline;gap:.55rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.lines li:first-child{border-top:none;padding-top:.15rem}
+.num{font:500 .7rem/1.5 var(--mono);color:var(--muted)}
+.wanted strong{display:block;font-weight:600;font-size:.93rem;line-height:1.3}
+.wanted small{display:block;color:var(--muted);font-size:.75rem;line-height:1.4;margin-top:.08rem}
+.amt{font-family:var(--display);font-weight:600;font-size:.98rem;letter-spacing:-.01em;white-space:nowrap}
+.ticket-note{font-size:.76rem;line-height:1.5;color:var(--muted);margin:1.05rem 0 0;max-width:76%}
+.ticket-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.sig{font:500 .64rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sig strong{display:block;font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.stamp{
+  transform:rotate(-6deg);margin:0 0 2px;
+  border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:3px;border-radius:2px;
+  padding:.42rem .55rem;color:var(--accent);opacity:.92;
+  font:600 .64rem/1.18 var(--mono);letter-spacing:.13em;text-transform:uppercase;text-align:center;
+  white-space:nowrap;
+}
 
-  /* signature: the index readout */
-  .index{border-top:1px solid var(--line);margin-top:var(--space)}
-  .index-cap{display:flex;justify-content:space-between;gap:1rem;padding-block:1rem;color:var(--muted);
-    font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
-  .row{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,3fr) auto;gap:.5rem 2rem;
-    align-items:start;padding-block:1.35rem;border-top:1px solid var(--line)}
-  .row:last-child{border-bottom:1px solid var(--line)}
-  .row h3{font-size:1.05rem;font-weight:500;letter-spacing:-.01em;padding-top:.1rem}
-  .row p{color:var(--muted);font-size:.95rem;line-height:1.55;max-width:48ch}
-  .state{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:.5rem}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:none}
-  .state[data-s="live"] .dot{background:var(--accent)}
-  .state[data-s="live"]{color:var(--ink)}
+/* ---------- sections ---------- */
+.section{padding-block:var(--gap);border-top:1px solid var(--line);scroll-margin-top:76px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3.5rem);align-items:end;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
+h2{font-size:var(--step2);letter-spacing:-.03em}
+.lede{color:var(--soft);margin:0;max-width:56ch;font-size:.99rem}
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,4vw,4rem);align-items:start}
+.split h2{margin-bottom:.9rem}
+.svc{padding:1.35rem 0;border-top:1px solid var(--line)}
+.svc:first-child{border-top:none;padding-top:.2rem}
+.svc h3{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:.4rem}
+.svc p{margin:0;color:var(--soft);font-size:.96rem}
 
-  section.band{padding-block:var(--space)}
-  section,footer{scroll-margin-top:4.5rem}
-  .band h2{margin-bottom:1.6rem;max-width:22ch}
-  .steps{display:grid;gap:2.2rem;grid-template-columns:repeat(3,1fr);margin-top:2.6rem}
-  .step{border-top:1px solid var(--line);padding-top:1.1rem}
-  .step .n{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.12em}
-  .step h3{margin-top:.7rem;font-size:1.08rem}
-  .step p{margin-top:.55rem;color:var(--muted);font-size:.95rem}
-  .note{margin-top:2.2rem;color:var(--muted);font-size:.9rem;max-width:66ch;border-left:2px solid var(--line);padding-left:1rem}
+/* ---------- work ---------- */
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(1rem,3vw,2.6rem);padding:1.85rem 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:none;padding-top:.3rem}
+.meta{font:500 .72rem/1.7 var(--mono);color:var(--muted)}
+.meta b{display:block;color:var(--ink);font:600 .82rem/1.5 var(--body);letter-spacing:0;margin-bottom:.15rem}
+.meta span{display:block}
+.job h3{font-size:1.45rem;font-weight:600;letter-spacing:-.025em;margin-bottom:.5rem}
+.job p{margin:0 0 .65rem;color:var(--soft);font-size:.97rem;max-width:68ch}
+.job a.src{color:var(--accent);font-weight:600;text-decoration:none;font-size:.88rem;box-shadow:inset 0 -1px 0 rgba(168,52,27,.4)}
+.job a.src:hover{box-shadow:inset 0 -1px 0 var(--accent)}
+.job .ask{color:var(--muted);font-size:.84rem}
 
-  .about{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,1rem + 3vw,4rem);align-items:start}
-  .about p+p{margin-top:1rem}
-  .about .aside{border-left:1px solid var(--line);padding-left:1.6rem;color:var(--muted);font-size:.95rem}
-  .aside dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:1.2rem}
-  .aside dd{margin:.3rem 0 0;color:var(--ink)}
+/* ---------- how it works ---------- */
+.steps{display:grid;margin-top:.4rem}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(1rem,2.5vw,1.75rem);padding:1.5rem 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:none;padding-top:.2rem}
+.step-num{font-family:var(--display);font-weight:700;font-size:2.1rem;line-height:1;color:#ADAC9C;letter-spacing:-.03em}
+.step h3{font-size:1.22rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.35rem}
+.step .tag{display:block;font:600 .78rem/1.4 var(--body);letter-spacing:.01em;color:var(--muted);margin-bottom:.3rem}
+.step p{margin:0;color:var(--soft);max-width:64ch}
+.rule{margin-top:1.9rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:1.4rem 1.5rem}
+.rule p{margin:0;color:var(--soft);max-width:75ch;font-size:.97rem}
+.rule strong{color:var(--ink)}
 
-  .contact{border-top:1px solid var(--line);padding-block:var(--space)}
-  .contact h2{max-width:24ch}
-  .contact p{margin-top:1rem;color:var(--muted)}
-  .contact .act{margin-top:2rem}
-  footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.86rem;
-    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+/* ---------- faq ---------- */
+.faq{display:grid}
+.faq details{border-top:1px solid var(--line);padding:.95rem 0}
+.faq details:first-child{border-top:none;padding-top:.2rem}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.015em;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-family:var(--body);font-weight:400;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
 
-  .reveal{animation:reveal .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*90ms)}
-  @keyframes reveal{from{opacity:0;transform:translateY(18px)}}
-  @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
+/* ---------- start ---------- */
+.start{background:var(--ink);color:#F1F0E7;border-top:none;padding-block:var(--gap)}
+.start-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.start h2{color:#F7F6EF;margin-bottom:.9rem}
+.start .lede{color:#C4C3B6;max-width:46ch}
+.prompts{list-style:none;margin:0 0 1.7rem;padding:0;border-top:1px solid rgba(247,246,239,.18)}
+.prompts li{display:grid;grid-template-columns:1.9rem 1fr;gap:.5rem;padding:.75rem 0;border-bottom:1px solid rgba(247,246,239,.18);color:#DCDBCE;font-size:.94rem;line-height:1.5}
+.prompts li em{font:500 .72rem/1.7 var(--mono);color:#93927F;font-style:normal}
+.start-mail{margin:1rem 0 0;font-size:.85rem;color:#A5A494}
+.start-mail a{color:#E8E7DB;text-decoration:none;box-shadow:inset 0 -1px 0 rgba(232,231,219,.5)}
+.start-mail a:hover{color:#fff;box-shadow:inset 0 -1px 0 #fff}
 
-  @media (max-width:768px){
-    .row{grid-template-columns:1fr auto;gap:.4rem 1rem}
-    .row p{grid-column:1/-1}
-    .steps{grid-template-columns:1fr}
-    .about{grid-template-columns:1fr}
-    .about .aside{border-left:0;border-top:1px solid var(--line);padding:1.4rem 0 0}
-    nav{gap:1rem;font-size:.85rem}
-    .bar{flex-wrap:wrap}
-  }
+/* ---------- footer ---------- */
+.foot{padding-block:2rem 2.4rem;border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;font-size:.85rem;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:1.2rem}
+.foot-links a{color:var(--soft);text-decoration:none}
+.foot-links a:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+
+/* ---------- motion ---------- */
+.reveal{animation:reveal .85s var(--ease) backwards;animation-delay:calc(var(--i,0) * 85ms)}
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}}
+.stamp.reveal{animation-name:stamp}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.reveal,.stamp.reveal{animation:none}}
+
+/* ---------- breakpoints ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;padding-block:clamp(2.4rem,6vw,3.6rem) var(--gap)}
+  h1{max-width:18ch}
+  .ticket{max-width:520px}
+  .split{grid-template-columns:1fr;gap:1.8rem}
+  .sec-head{grid-template-columns:1fr;align-items:start}
+  .start-grid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .links a:not(.btn){display:none}
+  .job{grid-template-columns:1fr;gap:.55rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+  .meta b{margin:0}
+  .step{grid-template-columns:56px minmax(0,1fr);gap:1rem}
+  .step-num{font-size:1.7rem}
+  .ticket-note{max-width:100%}
+  .ticket-foot{gap:.75rem}
+  .stamp{font-size:.58rem}
+  .hero-grid{padding-top:2rem}
+}
 </style>
 </head>
-<body>
-<div class="field" aria-hidden="true"></div>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap bar">
-    <div class="mark">ZOTIAK</div>
-    <nav aria-label="Sections">
+<header class="site">
+  <div class="wrap nav">
+    <a class="mark" href="#top">ZOTIAK<span>.AI</span></a>
+    <nav class="links" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#services">What I build</a>
       <a href="#how">How it works</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a class="btn btn-sm" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20project&amp;body=The%20job%3A%20%0AWho%20does%20it%20now%3A%20%0AHours%20a%20week%20it%20takes%3A%20%0AWhat%20done%20looks%20like%3A%20">Start a project</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <div class="wrap hero">
-    <h1 class="reveal" style="--i:0">I build working systems, not decks.</h1>
-    <p class="lede reveal" style="--i:1">AI agents that run on the Internet Computer, small devices that do one job well, and instruments that tell you whether a pattern is real.</p>
-    <p class="sub reveal" style="--i:2">One project at a time. You see something running before the invoices get serious.</p>
-    <div class="act reveal" style="--i:3">
-      <a class="btn" href="#contact">Start a conversation</a>
-      <a class="quiet" href="#work">See what's built</a>
-    </div>
-  </div>
+<main id="main">
 
-  <section id="work" class="wrap" aria-labelledby="work-h">
-    <h2 id="work-h" style="max-width:20ch">Everything here is mine, and most of it is running.</h2>
-    <div class="index">
-      <div class="index-cap"><span>System</span><span>State</span></div>
-
-      <div class="row">
-        <h3>Tia — AI executive assistant</h3>
-        <p>A full agent with persona, memory tiers and a scripture system, moved from a local Python app onto the Internet Computer: Rust canisters, a Flask bridge and a React front end.</p>
-        <div class="state" data-s="live"><span class="dot"></span>Pilot</div>
-      </div>
-
-      <div class="row">
-        <h3>KBOT</h3>
-        <p>On-chain agent tooling with two canisters deployed to ICP mainnet.</p>
-        <div class="state" data-s="live"><span class="dot"></span>Live</div>
-      </div>
-
-      <div class="row">
-        <h3>Structure</h3>
-        <p>A text instrument that measures letter frequency, word length, vocabulary growth and Zipf's law against a scramble control. If a measure survives scrambling, it was measuring the alphabet, not the text.</p>
-        <div class="state" data-s="live"><span class="dot"></span>Working</div>
-      </div>
-
-      <div class="row">
-        <h3>Contractors Assistant</h3>
-        <p>Missed calls answered by text within seconds, aimed at builders and trades who lose work to voicemail.</p>
-        <div class="state"><span class="dot"></span>Designed</div>
-      </div>
-
-      <div class="row">
-        <h3>Breath and cold</h3>
-        <p>A pocket device that paces physiological sighing and times cold exposure against the actual water temperature, with a probe instead of a guess.</p>
-        <div class="state"><span class="dot"></span>Specced</div>
-      </div>
-
-      <div class="row">
-        <h3>Magnetic track</h3>
-        <p>A desk toy: laser-cut track, sealed cars, no batteries, raced by moving a magnet under the glass.</p>
-        <div class="state"><span class="dot"></span>Concept</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how" class="wrap band">
-    <h2>Paid for what lands, not for hours.</h2>
-    <p style="color:var(--muted)">Most projects go wrong in the scope, not the code. This is built to find that early and keep it small.</p>
-    <div class="steps">
-      <div class="step"><div class="n">01</div><h3>A short discovery</h3><p>Paid up front and fixed. We look at what you already have, what it costs to keep, and whether the thing should exist at all.</p></div>
-      <div class="step"><div class="n">02</div><h3>Milestones you can hold</h3><p>Each one names what will exist at the end of it. If it can't be described that way, it isn't a milestone.</p></div>
-      <div class="step"><div class="n">03</div><h3>Payment on delivery</h3><p>You pay as each milestone lands. No milestone, no invoice.</p></div>
-    </div>
-    <p class="note">Discovery and milestone rates are set per project. Bring me the thing that has been sitting half-finished and we'll start there.</p>
-  </section>
-
-  <section id="about" class="wrap band">
-    <div class="about">
-      <div>
-        <h2>About</h2>
-        <p style="margin-top:1.4rem">I'm Brent Waters. I've spent my working life on the shape of a product rather than the syntax: what the architecture should be, which build stack survives contact with real users, and where the decision points actually sit.</p>
-        <p>The coding is done with AI as the implementer, which means I can carry a system from an idea to something deployed in weeks instead of quarters — and I know exactly where that approach fails, because I've watched it fail and rebuilt around it.</p>
-        <p>Recent work: user management and payment systems on CRUD apps, agent memory on the Internet Computer, and an instrument built to kill my own favourite hypothesis.</p>
-      </div>
-      <div class="aside">
-        <dl style="margin:0">
-          <dt>Based</dt><dd>United States · remote</dd>
-          <dt>Working on</dt><dd>AI agents, on-chain apps, small hardware</dd>
-          <dt>Engagement</dt><dd>One project at a time</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <h2>Tell me the thing you keep not finishing.</h2>
-      <p>One paragraph is enough: what it is, who it's for, and what's already built. I'll reply with whether I'm the right person and what the first milestone would be.</p>
-      <p style="margin-top:.7rem;font-family:var(--mono);font-size:.86rem;letter-spacing:.02em">brent.zotiak@gmail.com</p>
-      <div class="act">
-        <a class="btn" href="mailto:brent.zotiak@gmail.com?subject=Project%20enquiry">Email Brent</a>
+      <div class="hero-grid">
+        <div>
+          <p class="kicker reveal" style="--i:0">Independent AI systems studio — Brent Waters</p>
+          <h1 id="hero-title" class="reveal" style="--i:1">I build the AI that does the job.</h1>
+          <p class="hero-lede reveal" style="--i:2">Zotiak.Ai designs and ships assistants, automations and internal tools that take over one specific job your team still does by hand. Scoped with you in a week, delivered in milestones, paid as each one lands.</p>
+          <div class="actions reveal" style="--i:3">
+            <a class="btn" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20project&amp;body=The%20job%3A%20%0AWho%20does%20it%20now%3A%20%0AHours%20a%20week%20it%20takes%3A%20%0AWhat%20done%20looks%20like%3A%20">Start a project</a>
+            <a class="link-quiet" href="#work">See the work</a>
+          </div>
+        </div>
+
+        <aside class="ticket reveal" aria-label="How a Zotiak engagement is paid" style="--i:2">
+          <div class="punch" aria-hidden="true"></div>
+          <div class="punch right" aria-hidden="true"></div>
+          <div class="ticket-head"><span>Zotiak.Ai</span><span>Work order no. 001</span></div>
+          <p class="ticket-kicker">The deal</p>
+          <h2 class="ticket-title">Scoped for a fixed fee.<br>Paid on delivery.</h2>
+          <ol class="lines">
+            <li>
+              <span class="num">01</span>
+              <span class="wanted"><strong>Scope &amp; build plan</strong><small>Initial fee, fixed</small></span>
+              <span class="amt">$2,500</span>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <span class="wanted"><strong>Working core</strong><small>Paid on delivery</small></span>
+              <span class="amt">from $5,000</span>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <span class="wanted"><strong>Integrated &amp; deployed</strong><small>Paid on delivery</small></span>
+              <span class="amt">from $4,000</span>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <span class="wanted"><strong>Handover &amp; docs</strong><small>Paid on delivery</small></span>
+              <span class="amt">from $2,000</span>
+            </li>
+          </ol>
+          <p class="ticket-note">A typical build runs 3–6 weeks and lands between $12k and $30k. Every number is agreed in writing before work starts.</p>
+          <div class="ticket-foot">
+            <span class="sig">Authorized by<strong>Brent Waters</strong></span>
+            <span class="stamp reveal" style="--i:4">Paid<br>on delivery</span>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 id="services-title">What I build</h2>
+          <p class="lede">Three shapes, one rule: the system has to do the work, not describe it.</p>
+        </div>
+        <div>
+          <article class="svc">
+            <h3>Assistants that own a job</h3>
+            <p>An agent with its own tools, your data and a memory that persists — it answers, drafts, files and follows up without being babysat. Tia, below, is this build: per-user memory, admin and support tiers, a real tool runtime.</p>
+          </article>
+          <article class="svc">
+            <h3>Automations that take the hands out</h3>
+            <p>The intake, the follow-up, the Monday report: I turn a repeated manual process into software that runs it. Missed-Call Rescue is this shape — a missed call answered by text before the customer dials the next contractor.</p>
+          </article>
+          <article class="svc">
+            <h3>Tools your team will actually use</h3>
+            <p>Internal dashboards, checkers and working prototypes that are finished enough to trust, deployed where your data already lives. STRUCTURE is one: an authenticity instrument whose control can fail the claim.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-title">The work</h2>
+        <p class="lede">Four systems at their real stage — two on ICP mainnet, two built and demoable. Ask for a walkthrough of any of them.</p>
+      </div>
+
+      <div class="jobs">
+        <article class="job">
+          <div class="meta"><b>Working demo</b><span>Contractors</span><span>Lead recovery</span></div>
+          <div>
+            <h3>Missed-Call Rescue</h3>
+            <p>For contractors, the phone is the funnel, and the missed call is the leak. A call that isn’t answered returns a text within seconds, qualifies the job and offers a slot — so the lead stays with the shop that answered first. Built from contractor interviews, not a hunch.</p>
+            <span class="ask">Demo on request</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="meta"><b>Canisters live on ICP</b><span>Rust, React, Flask</span><span>Assistant</span></div>
+          <div>
+            <h3>Tia</h3>
+            <p>An AI executive assistant with a real runtime: file access, web search, document reading, per-user memory and a two-level operating doctrine, with separate admin and support tiers. Three Rust canisters on ICP mainnet hold the knowledge, vector memory and skills; a Flask bridge and React client drive it, running on OpenAI.</p>
+            <a class="src" href="https://github.com/brentzotiak/tia-mvp" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="meta"><b>Canisters live on ICP</b><span>Rust, widget</span><span>Support</span></div>
+          <div>
+            <h3>KBOT</h3>
+            <p>A knowledge bot you drop into any site. It answers from your own documents rather than the open web, keeps the answer in your voice, and runs on ICP canisters — so a small team never has to babysit a server to keep it up.</p>
+            <span class="ask">Demo on request</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="meta"><b>Demo ready</b><span>Browser instrument</span><span>Verification</span></div>
+          <div>
+            <h3>STRUCTURE</h3>
+            <p>Most “AI detectors” can’t be wrong out loud. This one can: it measures letter frequency, word length, vocabulary growth and Zipf’s law against a scrambled control of the same text, and says the claim fails when the control wins. An instrument, not a verdict.</p>
+            <span class="ask">Demo on request</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">How it works</h2>
+        <p class="lede">The initial fee buys the plan. After that, a milestone is only a milestone if you can open it and use it.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <div>
+            <span class="tag">One week, fixed fee</span>
+            <h3>Scope</h3>
+            <p>We take one job apart: who does it, how long it takes, where it breaks. You get a build plan with milestones and acceptance criteria — written down, and yours whether or not we continue.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <div>
+            <span class="tag">Milestone 1</span>
+            <h3>Build the core</h3>
+            <p>The first milestone is the working part, demoable, not a slide. You use it, break it and redirect it — before anything is built on top of it.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <div>
+            <span class="tag">Milestone 2</span>
+            <h3>Integrate</h3>
+            <p>It lands where the work actually happens: your inbox, your phone line, your site, your team’s tools. No new dashboard nobody logs into.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">04</span>
+          <div>
+            <span class="tag">Final milestone</span>
+            <h3>Hand over</h3>
+            <p>Code, docs, a walkthrough, and a month of reachability. You own the system; I don’t hold it hostage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule">
+        <p><strong>The initial fee is the only money that moves before delivery.</strong> After that, each milestone is invoiced when it passes the acceptance criteria we wrote in step one. If it misses, it isn’t paid — it’s fixed. No retainers, no hourly billing, no invoice for a status meeting. And if the build stops being worth it, you can stop at any milestone and keep what’s been delivered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">Fair questions</h2>
+        <p class="lede">The things people ask before the first email.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What counts as a milestone?</summary>
+          <p>One demoable step with its own acceptance criteria — something you can open, use and judge. Not a phase name, not a percentage of a project.</p>
+        </details>
+        <details>
+          <summary>What do you need from me?</summary>
+          <p>Access to the process and one person who can say yes. That’s it — the AI stack, hosting and integrations are mine to handle.</p>
+        </details>
+        <details>
+          <summary>I already have a half-built system.</summary>
+          <p>Most of my own projects started that way. I’ll read what exists, say honestly whether it can be finished or should be replaced, and quote the first milestone either way.</p>
+        </details>
+        <details>
+          <summary>How fast, and where are you?</summary>
+          <p>Scope in a week; most builds run three to six weeks. I work remotely from US Mountain Time and travel in the Mountain West by arrangement.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="start" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="start-grid">
+        <div>
+          <h2 id="start-title">Tell me the job.</h2>
+          <p class="lede">A good first message names one task your team repeats every week. I’ll reply within one business day with whether it’s a fit and what a first milestone would cost. The conversation is free.</p>
+        </div>
+        <div>
+          <ul class="prompts">
+            <li><em>01</em><span>The task, in one sentence.</span></li>
+            <li><em>02</em><span>Roughly how many hours a week it takes, and who does it now.</span></li>
+            <li><em>03</em><span>What “done” looks like when the system is running.</span></li>
+          </ul>
+          <a class="btn" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20project&amp;body=The%20job%3A%20%0AWho%20does%20it%20now%3A%20%0AHours%20a%20week%20it%20takes%3A%20%0AWhat%20done%20looks%20like%3A%20">Start a project</a>
+          <p class="start-mail">or write to <a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.4rem">
-    <span>Zotiak · Brent Waters</span>
-    <span>Built with AI, checked by hand.</span>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Zotiak.Ai — Brent Waters. Working AI systems, US Mountain Time.</span>
+    <div class="foot-links">
+      <a href="#work">Work</a>
+      <a href="#services">What I build</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/brentzotiak" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:brent.zotiak@gmail.com">Email</a>
+      <span>© 2026</span>
+    </div>
   </div>
 </footer>
 </body>
