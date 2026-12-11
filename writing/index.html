@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Zotiak.Ai</title>
+<meta name="description" content="Notes on building AI systems for a living: what works, what does not, and the architecture behind the tools I ship.">
+<meta property="og:title" content="Writing — Zotiak.Ai">
+<meta property="og:description" content="Notes on building AI systems for a living.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EAE9E2">
+<link rel="alternate" type="application/rss+xml" title="Zotiak.Ai — Writing" href="/writing/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B1E19'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6EF' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EAE9E2;--panel:#F7F6EF;--ink:#1B1E19;--soft:#3A4038;--muted:#545A51;--line:#C9C9BC;--accent:#A8341B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.02rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.site{position:sticky;top:0;z-index:20;background:rgba(234,233,226,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.95rem;max-width:1160px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.035em;font-size:1.15rem;text-decoration:none;line-height:1}
+.mark span{color:var(--accent)}
+.nav a.plain{color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav a.plain:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;text-wrap:balance;margin:0}
+main{padding-block:clamp(2.4rem,5vw,4rem) clamp(3rem,6vw,5rem)}
+.kicker{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.1rem}
+h1{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.2rem);line-height:1.03;letter-spacing:-.035em;margin-bottom:1rem}
+.intro{color:var(--soft);max-width:52ch;margin:0 0 2.8rem}
+.posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.5rem;padding:1.5rem 0;text-decoration:none;color:inherit;align-items:baseline}
+.posts a:hover h2{color:var(--accent)}
+.posts time{font:500 .74rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.35rem}
+.posts p{margin:0;color:var(--muted);font-size:.94rem;max-width:56ch}
+.foot{border-top:1px solid var(--line);padding-block:1.6rem 2.4rem;font-size:.84rem;color:var(--muted)}
+.foot a{color:var(--soft);margin-right:1rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--panel);padding:.6rem 1rem;z-index:100}
+@media (max-width:640px){
+  .posts a{grid-template-columns:1fr;gap:.4rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the writing</a>
+<header class="site">
+  <div class="nav">
+    <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
+    <nav aria-label="Primary"><a class="plain" href="/">Home</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <p class="kicker">Writing</p>
+  <h1>Notes from building AI systems for a living</h1>
+  <p class="intro">One piece a week on what actually works: the stacks, the costs, the failures, and the decisions behind the tools I ship.</p>
+  <ul class="posts">
+    <li>
+      <a href="/writing/what-i-tell-people-when-they-ask-which-ai-is-best.html">
+        <time datetime="2026-12-11">11 Dec 2026</time>
+        <div>
+          <h2>What I tell people when they ask me which AI is best</h2>
+          <p>The honest answer is not a model name. It is a working arrangement — and why mine runs on Genspark.</p>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+<footer class="foot wrap">
+  <a href="/">Zotiak.Ai</a><a href="/writing/feed.xml">RSS</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+</footer>
+</body>
+</html>

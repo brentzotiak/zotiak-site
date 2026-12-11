@@ -23,3 +23,9 @@ Deployed page: the "work order" version — one self-contained `index.html`, no 
 An earlier dark "systems register" design (six systems with LIVE/PILOT/SPECCED/CONCEPT markers)
 was deployed before this version; it is preserved in history at commit `1e7d364` and can be
 restored if preferred.
+
+## Writing section (2026-12-11)
+- `/writing/` added: index (post list), `feed.xml`, first post `what-i-tell-people-when-they-ask-which-ai-is-best.html`.
+- Same palette and type as the landing page; 760 px single-column article, header links home, footer links the feed.
+- Titles are deliberately clickbait (Brent's framing); the body stays measured and professional.
+- Landing page nav and footer both link to /writing/.

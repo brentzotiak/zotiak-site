@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Zotiak.Ai — Writing</title>
+    <link>https://zotiak.ai/writing/</link>
+    <description>Notes from building AI systems for a living.</description>
+    <language>en-us</language>
+    <atom:link href="https://zotiak.ai/writing/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What I tell people when they ask me which AI is best</title>
+      <link>https://zotiak.ai/writing/what-i-tell-people-when-they-ask-which-ai-is-best.html</link>
+      <guid>https://zotiak.ai/writing/what-i-tell-people-when-they-ask-which-ai-is-best.html</guid>
+      <pubDate>Fri, 11 Dec 2026 18:00:00 +0000</pubDate>
+      <description>The honest answer is not a model name. It is a working arrangement: one system that holds the plan, remembers the decisions and directs the other tools.</description>
+    </item>
+  </channel>
+</rss>
