@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I oversaw six million square feet. The bottleneck was email. — Zotiak.Ai</title>
+<meta name="description" content="Running a six-million-square-foot warehouse at a Fortune 500, the work that nearly broke me was not the floor — it was reconstructing status from email threads. Here is the system I built and still use daily.">
+<meta property="og:title" content="I oversaw six million square feet. The bottleneck was email.">
+<meta property="og:description" content="The system I built to survive project email at a Fortune 500 — and why it asks me questions before it writes a word.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="theme-color" content="#EAE9E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B1E19'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6EF' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EAE9E2;--panel:#F7F6EF;--ink:#1B1E19;--soft:#3A4038;--muted:#545A51;--line:#C9C9BC;--accent:#A8341B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.06rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.site{position:sticky;top:0;z-index:20;background:rgba(234,233,226,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.95rem;max-width:1160px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.035em;font-size:1.15rem;text-decoration:none;line-height:1}
+.mark span{color:var(--accent)}
+.nav a.plain{color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav a.plain:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance;margin:0}
+article{padding-block:clamp(2.2rem,4vw,3.4rem) clamp(3rem,5vw,4.5rem)}
+.kicker{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.2rem}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem);letter-spacing:-.035em;margin-bottom:1rem}
+.byline{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--muted);margin:0 0 2.2rem;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+.lede{font-size:clamp(1.1rem,1rem + .5vw,1.28rem);color:var(--soft);line-height:1.55;margin:0 0 1.8rem}
+article p{margin:0 0 1.25rem;max-width:66ch;text-wrap:pretty}
+h2{font-size:clamp(1.35rem,1.15rem + .9vw,1.75rem);margin:2.6rem 0 1rem}
+a{color:var(--accent)}
+.callout{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1.5rem 1.6rem;margin:2.4rem 0}
+.callout p{margin:0 0 .85rem;font-size:.98rem;color:var(--soft)}
+.callout p:last-child{margin:0}
+.callout .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;padding:.7rem 1.05rem;min-height:46px;border-radius:3px;margin-top:.35rem}
+.callout .btn:hover{background:#8D2A15}
+.foot{border-top:1px solid var(--line);padding-block:1.6rem 2.4rem;font-size:.84rem;color:var(--muted)}
+.foot a{color:var(--soft);margin-right:1rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--panel);padding:.6rem 1rem;z-index:100}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<header class="site">
+  <div class="nav">
+    <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
+    <nav aria-label="Primary"><a class="plain" href="/writing/">Writing</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<article>
+  <p class="kicker">Writing · 11 December 2026</p>
+  <h1>I oversaw six million square feet. The bottleneck was email.</h1>
+  <p class="byline"><span>Brent Waters</span><span>·</span><span>6 min read</span></p>
+
+  <p class="lede">The floor ran on schedules and people. The part that ate my day was reconstructing, from forty threads, what had actually been decided.</p>
+
+  <p>For a stretch of my career I ran a six-million-square-foot warehouse operation at a Fortune 500 company, on timelines that did not move. Vendors, carriers, engineering, safety, facilities, finance — most of them on different sites and different shifts, and all of it coordinated by email.</p>
+
+  <p>People assume the hard part was the physical operation. It was not. The hard part was that every thread I opened contained several unrelated project issues, each at a different stage, each with an owner named somewhere in the history and a decision buried above the reply I was reading.</p>
+
+  <p>By the time I opened my inbox I was not reading email. I was rebuilding a status report from fragments, forty times, before I could answer anything.</p>
+
+  <h2>What actually costs the time</h2>
+
+  <p>A single thread could hold a racking install two weeks behind, a carrier dispute that needed a yes or no, and a safety audit waiting on my confirmation — all in one chain. Reading it was five minutes. Working out what had been decided, who owed what, and whether this reply was the one that closed any of it took fifteen.</p>
+
+  <p>That is the tax nobody counts: not the reading, the reconstruction. It is also where things fall through, because the reconstruction is done from memory while three other threads are open.</p>
+
+  <h2>The system I built</h2>
+
+  <p>I built a two-stage routine and ran it every morning for the rest of my time there. It is still what I use daily.</p>
+
+  <p><strong>Stage one is triage.</strong> One line per thread: the action items with their owners, and whether a reply is needed at all. Not a summary of what people said — the state of what needs doing. Forty threads in a couple of minutes, sorted into "these need something from me" and "these are noise". Threads collapse to their latest message with the full history as context, so I never click back through eleven replies to find the decision.</p>
+
+  <p><strong>Stage two is drafting</strong>, and each kind of email gets its own treatment: a multi-party status update, a single answer, a meeting response, an approval, an FYI. A status email is assembled from confirmed facts and action items with dependencies. A single answer stays to one or two sentences. An FYI is read and closed, not drafted.</p>
+
+  <h2>Why it starts with questions instead of a draft</h2>
+
+  <p>This is the part that makes it different from every "write my email" prompt I have tried, and it came from being burned.</p>
+
+  <p>An AI that reads a thread and drafts a reply produces something plausible. Plausible is the problem. It will write "the racking install is complete" because that is what the thread hoped, and you will send it, and it will be wrong.</p>
+
+  <p>So mine asks before it writes. It pulls the action items out of the thread, then puts them to me: is this one closed, is this the right owner, who should receive this. I answer in a few words. It proposes recipients from the thread and asks me to confirm or correct them. Only then does it draft — and it drafts from my answers, not from its own reading of the thread.</p>
+
+  <p>The user helps write each section, in the only way that matters: by confirming the facts the section depends on. The draft is accurate because the accuracy was checked before a sentence existed.</p>
+
+  <h2>The honest limits</h2>
+
+  <p>It needs you to know your own status. If I tell it an action item is done when it is not, I get a beautifully written lie with my signature on it. The questions are there to make that hard, not impossible.</p>
+
+  <p>It does not choose your tone for you, and it should not. What it removes is the assembly work — the part that consumed the hours and, more importantly, the part that dropped things.</p>
+
+  <div class="callout">
+    <p><strong>I packaged it as Email Triage.</strong> The full script and a complete manual — installation, the processing logic for each kind of email, worked examples, and the question-first drafting routine described above. It runs inside the email-enabled AI you already use: Amazon Q, Gemini for Workspace, Microsoft Copilot, Claude or ChatGPT. No new subscription.</p>
+    <p><a class="btn" href="https://zotiakai.gumroad.com/l/qbjlkn">Get Email Triage — $49.99</a></p>
+  </div>
+
+  <h2>What it actually gave me back</h2>
+
+  <p>Hours a day, most days. But the number I care about is different: the count of things that slipped. When the status of every open item is confirmed rather than assumed, nothing sits in a thread waiting for someone to notice it.</p>
+
+  <p>The warehouse did not get easier. My inbox stopped being the place where I lost the thread.</p>
+</article>
+</main>
+<footer class="foot wrap">
+  <a href="/">Zotiak.Ai</a><a href="/writing/">More writing</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+</footer>
+</body>
+</html>
