@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rescue Desk — every missed call gets a text back</title>
+<meta name="description" content="When a call to your business goes unanswered, Rescue Desk texts the caller back in seconds, asks what the job is, and puts it on a call-back board. $149 a month. No setup fee.">
+<meta property="og:title" content="Rescue Desk — every missed call gets a text back">
+<meta property="og:description" content="Missed calls are lost work. Rescue Desk texts them back in seconds, asks four questions, and hands you a call-back list.">
+<meta property="og:type" content="product">
+<meta name="theme-color" content="#EAE9E2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B1E19'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6EF' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EAE9E2;--panel:#F7F6EF;--ink:#1B1E19;--soft:#3A4038;--muted:#545A51;--line:#C9C9BC;--accent:#A8341B;--ok:#2F6B4F;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.site{position:sticky;top:0;z-index:20;background:rgba(234,233,226,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.035em;font-size:1.15rem;text-decoration:none;line-height:1;color:var(--ink)}
+.mark span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:1.25rem}
+.nav-links a{color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.btn{color:#fff}
+.nav-links a.btn:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:.8rem 1.2rem;min-height:46px;border-radius:3px;border:1px solid transparent;transition:background .18s ease}
+.btn:hover{background:#8D2A15}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.06;text-wrap:balance;margin:0}
+header.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3.5rem);border-bottom:1px solid var(--line)}
+.eyebrow{font:500 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 1.1rem}
+h1{font-size:clamp(2.2rem,1.5rem + 3.2vw,3.9rem);letter-spacing:-.04em}
+.hero p.lede{font-size:clamp(1.1rem,1rem + .6vw,1.35rem);color:var(--soft);max-width:52ch;margin:1.2rem 0 1.8rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.cta-note{font-size:.85rem;color:var(--muted)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;margin-top:clamp(2rem,4vw,3rem);overflow:hidden}
+.proof div{background:var(--panel);padding:1.1rem 1.25rem}
+.proof b{display:block;font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em}
+.proof span{font-size:.85rem;color:var(--muted)}
+section{padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line)}
+.sec-head{max-width:60ch;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+h2{font-size:clamp(1.6rem,1.25rem + 1.4vw,2.4rem);margin-bottom:.6rem}
+.sec-head p{margin:0;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.2rem 1.3rem}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--ground);font:600 .8rem/26px var(--mono);justify-content:center;margin-bottom:.7rem}
+.step h3{font-size:1.02rem;margin-bottom:.35rem;letter-spacing:-.01em}
+.step p{margin:0;font-size:.9rem;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:.65rem}
+.list li{position:relative;padding-left:1.5rem;color:var(--soft);font-size:.98rem}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;background:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(1.4rem,2.6vw,2rem)}
+.price{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.2rem}
+.price b{font-family:var(--display);font-size:2.6rem;letter-spacing:-.03em}
+.price span{color:var(--muted);font-size:.95rem}
+.card p.small{font-size:.88rem;color:var(--muted);margin:.3rem 0 1.2rem}
+.card ul{margin:0 0 1.4rem;padding:0;list-style:none;display:grid;gap:.5rem}
+.card ul li{position:relative;padding-left:1.4rem;font-size:.94rem;color:var(--soft)}
+.card ul li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.faq{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.faq details{background:var(--panel);padding:1rem 1.25rem}
+.faq summary{cursor:pointer;font-weight:600;font-size:.98rem}
+.faq p{margin:.6rem 0 0;color:var(--soft);font-size:.94rem;max-width:70ch}
+.final{text-align:center;padding-block:clamp(2.5rem,5vw,4rem)}
+.final h2{margin-bottom:.8rem}
+.final p{color:var(--soft);max-width:50ch;margin:0 auto 1.6rem}
+footer{padding-block:1.6rem 2.6rem;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a{color:var(--soft);text-decoration:none}
+footer a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--panel);padding:.6rem 1rem;z-index:100}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .proof{grid-template-columns:1fr}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/writing/">Writing</a>
+      <a href="/#scripts">Scripts</a>
+      <a href="https://app.zotiak.ai/login">Sign in</a>
+      <a class="btn" href="#pricing">Start a trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Rescue Desk · for home-service contractors</p>
+    <h1>Every missed call gets a text back in seconds.</h1>
+    <p class="lede">You are up a ladder, under a sink, or on another call. The phone rings out, and the job goes to whoever answers first. Rescue Desk answers by text, asks what the job is, and hands you a call-back list.</p>
+    <div class="cta-row">
+      <a class="btn" href="#pricing">Start a 14-day trial</a>
+      <a class="btn ghost" href="https://app.zotiak.ai/login">Sign in to your shop</a>
+      <span class="cta-note">$149 a month. No setup fee, no contract.</span>
+    </div>
+    <div class="proof">
+      <div><b>~10 sec</b><span>from a missed call to a text back</span></div>
+      <div><b>4 questions</b><span>what, when, where, and a photo if they have one</span></div>
+      <div><b>1 call</b><span>the one you make, when you are ready</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What happens after the call you miss</h2>
+      <p>Four steps, and then it is yours. The assistant texts; it never calls, and it never quotes a price.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>They call, you miss it</h3><p>Your number rings through to your phone. Nobody picks up. That is the moment a job usually dies.</p></div>
+      <div class="step"><h3>The text goes out</h3><p>"This is Alex, the assistant at Dave's Painting — sorry we missed your call." Their number, your business, in seconds.</p></div>
+      <div class="step"><h3>It asks four things</h3><p>What is the job, when do you want it, where is the property, and a photo if that is easier than typing.</p></div>
+      <div class="step"><h3>You get the call-back</h3><p>The job lands on your board with their answers and a score. Tap the number and it is the call you would have taken.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="sec-head">
+        <h2>Built for people who work with their hands</h2>
+        <p>Not a chatbot, not a CRM you have to learn. A text thread and one screen that says who to call.</p>
+      </div>
+      <ul class="list">
+        <li>Works on the number you already advertise — no new number for customers to learn.</li>
+        <li>Answers painters, plumbers, electricians, roofers and landscapers in their own words.</li>
+        <li>Holds texts between 9pm and 7am so you are not woken by a leaking faucet at 2am.</li>
+        <li>Every conversation, photo and outcome in one thread you can read on your phone.</li>
+        <li>Your customer list exports to CSV whenever you want it. You are never trapped.</li>
+        <li>Honest about delivery: if a carrier refuses a text, the app says so instead of pretending.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="eyebrow" style="color:var(--muted)">What it is not</p>
+      <ul>
+        <li style="padding-left:0">Not a phone answering service — it never places a call.</li>
+        <li style="padding-left:0">Not a quote machine — Dave prices the job.</li>
+        <li style="padding-left:0">Not a subscription you cannot leave — cancel from your own billing page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head">
+        <h2>One price, one shop</h2>
+        <p>$149 a month for the whole thing: text-backs, the board, the customer file, the templates and the exports. If it does not earn its keep in the first month, cancel from your billing page and keep your data.</p>
+      </div>
+      <ul class="list">
+        <li>14-day trial with your own number, not a demo.</li>
+        <li>Unlimited missed calls. We are not going to charge you for answering the phone.</li>
+        <li>No setup fee, no contract, cancel when you like.</li>
+        <li>Extra shops on the same account are another subscription — no bundle games.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="price"><b>$149</b><span>/ month per shop</span></div>
+      <p class="small">Billed monthly. Cards handled by Stripe.</p>
+      <ul>
+        <li>Your own text-back number</li>
+        <li>Call-back board and full threads</li>
+        <li>Customer and job history, CSV export</li>
+        <li>Templates you can rewrite in your own voice</li>
+        <li>Quiet hours, 9pm–7am</li>
+        <li>Cancel any time, keep your data</li>
+      </ul>
+      <a class="btn" style="width:100%" href="https://app.zotiak.ai/signup">Start the trial</a>
+      <p class="small" style="margin-top:.8rem">Already a customer? <a href="https://app.zotiak.ai/login">Sign in</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>The questions contractors actually ask</h2></div>
+    <div class="faq">
+      <details><summary>Do I need a new phone number?</summary><p>No. We put the text-back on a number for your business and forward calls to the number you already answer. Customers still dial what is on the truck.</p></details>
+      <details><summary>What if the customer does not reply?</summary><p>Then nothing happens. One text, no chasing. You can see it on the board and decide whether to call.</p></details>
+      <details><summary>Will it quote a price?</summary><p>Never. It says you price every job yourself after seeing it, and it hands you the job instead. That rule is not configurable.</p></details>
+      <details><summary>What about nights and weekends?</summary><p>First texts are held between 9pm and 7am and go out in the morning, with a digest so you know what came in. A conversation already under way is never cut off.</p></details>
+      <details><summary>Who owns the customer data?</summary><p>You do. It exports to CSV from the portal whenever you want, including the day you leave.</p></details>
+      <details><summary>Does it call people?</summary><p>No. The software contains no outbound calling code at all — you make the call, from the number in the thread.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Your next missed call could be your next job.</h2>
+    <p>Set it up with your own number and see it answer a call you would otherwise have lost.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn" href="https://app.zotiak.ai/signup">Start the 14-day trial</a>
+      <a class="btn ghost" href="mailto:brent.zotiak@gmail.com?subject=Rescue%20Desk">Ask a question</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>ZOTIAK LLC · Rescue Desk</span>
+  <span><a href="/">Zotiak.Ai</a> · <a href="/writing/">Writing</a> · <a href="https://app.zotiak.ai/privacy">Privacy</a> · <a href="https://app.zotiak.ai/terms">Terms</a> · <a href="https://app.zotiak.ai/messaging">Messaging policy</a></span>
+</footer>
+</body>
+</html>
