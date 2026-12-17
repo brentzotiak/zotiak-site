@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partner opportunities — Zotiak.Ai</title>
-<meta name="description" content="Three working systems that go to a partner rather than a customer: what exists, what is missing, and the terms.">
+<meta name="description" content="Two working systems that go to a partner rather than a customer, plus the paper behind them.">
 <meta property="og:title" content="Partner opportunities — Zotiak.Ai">
 <meta property="og:description" content="Three working systems, one missing job: an operator.">
 <meta property="og:type" content="website">
@@ -75,7 +75,7 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the systems</a>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="nav">
     <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
@@ -90,57 +90,22 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 <main id="main" class="wrap">
   <p class="kicker">Partner opportunities</p>
   <h1>Two working systems. One missing job: an operator.</h1>
-  <p class="intro">You take one, staff it and run it as your business. I stay on the build through launch and hold a share, agreed in writing before any work starts. Both are built; neither has a customer; the thing none of them has is somebody whose week is spent on it.</p>
-
-  <div class="card">
-    <h2>Tia</h2>
-    <p class="status">Working pilot · ICP canisters, Rust, React, WASM</p>
-    <dl class="rows">
-      <div class="row"><dt>Market</dt><dd>Companies that want an assistant they own rather than another seat licence — what they buy today is per-seat chat, or a receptionist's hours.</dd></div>
-      <div class="row"><dt>Money</dt><dd>$99–$299 a month per company. Direct cost is cycles, in single-digit dollars a month. Margin near 90% at ten customers.</dd></div>
-      <div class="row"><dt>Missing</dt><dd>An operator: someone to sit with users, tune the answers she gets wrong and carry support.</dd></div>
-    </dl>
-  </div>
-
-  <div class="card">
-    <h2>Rescue Desk</h2>
-    <p class="status">Proof of concept · runs today, never sold</p>
-    <dl class="rows">
-      <div class="row"><dt>Market</dt><dd>Owner-operators of one-to-five crew trade shops — painter, plumber, roofer, HVAC. Today a missed call is a voicemail and a callback at nine at night.</dd></div>
-      <div class="row"><dt>Money</dt><dd>$149–$299 a month per shop. Direct cost is 15–40&cent; a conversation in carrier fees plus a dollar for the number. Margin near 95% at ten shops.</dd></div>
-      <div class="row"><dt>Missing</dt><dd>One shop, one trade, one person running the desk — and a re-filed carrier registration, since the first was rejected.</dd></div>
-    </dl>
-  </div>
-
-  <div class="piece" style="margin-top:3rem">
-    <h2>Milestones</h2>
-    <table class="mile">
-      <tr><th>System</th><th>Now</th><th>Next</th><th>Launch needs</th></tr>
-      <tr><td><b>Tia</b></td><td>Live on ICP, logins work, twenty-question check passes</td><td>Give her to ten strangers and watch what breaks</td><td>An operator with hours for users and support</td></tr>
-      <tr><td><b>Rescue Desk</b></td><td>App runs end to end; no paying shop; no live texts</td><td>Re-file the carrier registration against a page they accept</td><td>One trade, one shop, one person on the desk</td></tr>
-          </table>
-    <p style="margin-top:1rem;color:var(--muted)">Break-even is not the hard part. Ten customers at these prices covers what both cost to run, several times over. The tenth customer is the job.</p>
-  </div>
-
-  <div class="piece" style="margin-top:3rem">
-    <p class="kicker">White paper</p>
-    <h2 style="margin-bottom:1rem">The software is done. The operator isn't.</h2>
-    <p>Every system above works. None of them has a customer. That is not a coincidence, and it is not a coding problem.</p>
-    <p>The pattern is the same twice. Something gets built, tested end to end, and then stops at the edge of the last mile — the part that is a person's week rather than a build: answering the same question from a new user, tuning an answer that landed badly, filing a form with a carrier, calling a shop that has not called back.</p>
-    <p>I can do that work. I cannot do it at the same time as building, and I can only do either at the pace one person has. So the systems sit at the last mile, finished and unused, which reads from the outside like a portfolio and from the inside like a queue.</p>
-    <p>The honest conclusion is not "build more features". It is that the scarce thing is the operator, not the software — and that is the part you can buy here cheaper than you can build it. A partner brings the week; I bring working systems, the build hours and the paper trail. Neither side ships alone, and the share reflects exactly that.</p>
-    <p>If you are the person who would run one of these, the first conversation is short: which one, and what your first month looks like. The alternatives — commissioning the same thing, or hiring a team to build it — start at months and five figures. This starts at a call.</p>
-  </div>
+  <p class="intro">You take one, staff it and run it as your business. I stay on the build through launch and hold a share, agreed in writing before any work starts.</p>
+  <ul class="posts">
+    <li><a href="/partner/tia/"><time>Live on ICP</time><div><h2>Tia</h2><p>An assistant whose chat, memory and interface all live on a blockchain. She works; five canisters running, 136 MB of state, about 33&cent; a month to keep. What is missing is an operator.</p></div></a></li>
+    <li><a href="/partner/rescue/"><time>Built, never sold</time><div><h2>Rescue Desk</h2><p>Missed-call texting for contractors. The app runs end to end and no shop has used it. One pilot shop and a re-filed carrier registration is the whole gap.</p></div></a></li>
+    <li><a href="/partner/paper/"><time>White paper</time><div><h2>The software is done. The operator isn't.</h2><p>Why both systems stop at the last mile, and why the scarce thing is the person rather than the code.</p></div></a></li>
+  </ul>
 
   <div class="terms">
-    <p><strong>What lands on day one.</strong> The running deployment, the repository, the architecture write-up and the research behind it — plus me, on the build, through launch.</p>
-    <p><strong>What you bring.</strong> A week spent on customers: selling it, running it, answering for it.</p>
-    <p><strong>What I keep.</strong> A share of the business, negotiated once and written into the contract before any work starts.</p>
+    <p><strong>What lands on day one.</strong> The deployment, the repository, the write-up and the research — plus me, on the build, through launch.</p>
+    <p><strong>What you bring.</strong> A week spent on customers.</p>
+    <p><strong>What I keep.</strong> A share of the business, agreed once in writing before any work starts.</p>
     <p><a class="plain" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20partner%20—%20which%20one">Start that conversation →</a></p>
   </div>
 </main>
 <footer class="foot wrap">
-  <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+  <a href="/">Zotiak.Ai</a><a href="/partner/">Partner</a><a href="/bots/">Bots</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
 </footer>
 </body>
 </html>
