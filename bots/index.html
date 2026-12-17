@@ -50,6 +50,10 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 @media (max-width:640px){
   .posts a{grid-template-columns:1fr;gap:.4rem}
 }
+.spec{width:100%;border-collapse:collapse;margin:1rem 0 0;font-size:.9rem}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:.5rem .9rem .5rem 0;border-top:1px solid var(--line)}
+.spec th{width:9rem;font:500 .72rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.spec td{color:var(--soft)}
 </style>
 <style>
 .piece{max-width:70ch}
@@ -87,6 +91,14 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
         <p>An assistant that runs entirely on the Internet Computer. Her chat, her memory and the interface live in canisters at her own address; the whole thing is WASM, with no server behind it to keep up and no API key to hold.</p>
         <p>Three Rust canisters hold knowledge, vector memory and skills, with separate databases for users, activity and games behind an async write queue. The front end is React talking to the canisters directly. Her voice is a small model trained on her own writing through ARC — three hours and 300 anchors in, she holds a twenty-question check — and she can be corrected in conversation without a retrain.</p>
         <p>What it costs: cycles, not a monthly seat. What it needs: an operator.</p>
+      <table class="spec">
+        <tr><th>Runtime</th><td>Internet Computer — the app itself is a WASM asset canister, with Rust canisters for knowledge, vector memory and skills behind it</td></tr>
+        <tr><th>Model</th><td>A small model trained on her own writing through ARC: 300 anchors, about three hours of training, a twenty-question check she holds</td></tr>
+        <tr><th>Memory</th><td>Vector memory in a canister; users, activity and retention in separate databases behind an async queue</td></tr>
+        <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
+        <tr><th>Correction</th><td>Corrected in conversation — the correction sticks without a retrain</td></tr>
+        <tr><th>Costs</th><td>Cycles per request, not a per-seat subscription</td></tr>
+      </table>
       </div>
     </li>
     <li>
@@ -96,6 +108,14 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
         <p>A personal AI on the machine in front of me, answering over a plain HTTP API. The model is a 7B fine-tune on 2,595 filtered turns of my own corpus — his own voice, his own history — running in llama.cpp at about 32 tokens a second on a consumer GPU, with a small page and an OpenAI-shaped API in front of it.</p>
         <p>What he remembers lives in a SQLite anchor store that survives restarts, with import and export to plain text so the memory is mine and portable. He is the proof that a small trained model can hold a character, and the honest limit that it holds voice better than judgment.</p>
         <p>Not for sale. It is the reference build that Kiln's packs come from.</p>
+      <table class="spec">
+        <tr><th>Model</th><td>7B Q4_K_M, a fine-tune on 2,595 filtered turns of one person's own writing — 4.4 GB on disk</td></tr>
+        <tr><th>Runtime</th><td>llama.cpp on a consumer GPU: about 32 tokens a second, 9.5 GB of VRAM, one thread</td></tr>
+        <tr><th>Memory</th><td>SQLite anchors that survive restarts, with import and export to plain text</td></tr>
+        <tr><th>Interface</th><td>A small local page and an OpenAI-shaped HTTP API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
+        <tr><th>Where</th><td>A back room, not a datacentre; nothing leaves the machine</td></tr>
+        <tr><th>Costs</th><td>Electricity and one GPU. No API bill, no per-message charge</td></tr>
+      </table>
       </div>
     </li>
     <li>
@@ -105,6 +125,13 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
         <p>A knowledge bot you drop into a site. It answers from the company's own documents rather than the open web, keeps the answer in their voice, and runs on ICP canisters, so a small team never has to babysit a server to keep it up.</p>
         <p>Documents go in, a vector index is built in a canister, and every answer cites the document it came from. Costs are cycles; the failure mode is a wrong answer with a citation, not a server going down at midnight.</p>
         <p>It works. It has never been sold — that is the open job, and it belongs to a partner.</p>
+      <table class="spec">
+        <tr><th>Runtime</th><td>ICP canisters — a vector index and the answering logic live on chain</td></tr>
+        <tr><th>Inputs</th><td>The company's own documents; each answer cites the document it came from</td></tr>
+        <tr><th>Interface</th><td>A widget embedded in any site; no build step for the customer</td></tr>
+        <tr><th>Where</th><td>Canisters, so there is no server for a small team to keep up</td></tr>
+        <tr><th>Costs</th><td>Cycles; the failure mode is a wrong answer with a citation, not an outage</td></tr>
+      </table>
       </div>
     </li>
   </ul>
