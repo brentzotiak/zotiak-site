@@ -193,6 +193,11 @@ details[open] summary::after{content:"–"}
 details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
 
 /* ---------- start ---------- */
+.proof{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.proof li{display:flex;flex-direction:column;gap:.2rem}
+.proof b{font-family:var(--display);font-size:clamp(1.3rem,1rem + 1vw,1.7rem);letter-spacing:-.03em;line-height:1}
+.proof span{font-size:.86rem;color:var(--muted)}
+@media (max-width:720px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .about-grid{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
 .about-photo{width:100%;height:auto;display:block;border-radius:12px;background:var(--panel)}
 .about-links{font-size:.92rem}
@@ -315,28 +320,18 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-title">
+  <section class="section" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <h2 id="services-title">What I make</h2>
-          <p class="lede">Three things, one rule: the AI has to do the work, not describe it.</p>
-        </div>
-        <div>
-          <article class="svc">
-            <h3>Kiln — the desktop AI host</h3>
-            <p>The product. A Windows app that runs a model on the computer in front of you and gives it tools: write the file, read the document, produce the graph, answer the question. Installed and understood in five minutes — no terminal, no account needed to run it, and nothing sent anywhere.</p>
-          </article>
-          <article class="svc">
-            <h3>Tia — the proof it works</h3>
-            <p>An assistant I built for myself and use every day: memory, tools, a voice, and canisters on ICP holding what she knows. She is the demonstration that the pipeline is real — a model trained for cents, running on a laptop, in a register that is recognisably hers.</p>
-          </article>
-          <article class="svc">
-            <h3>A model trained for one job</h3>
-            <p>The business end, and it comes through Kiln: you name the one task that is a pain in the neck — the thing that used to mean a consultant at five hundred an hour plus a team around them — and I train a small model for that task alone, then hand you the pack and the recipe to retrain it. Invoices, brackets, workflows, a house style: one task, done properly, running on your own machine.</p>
-          </article>
-        </div>
+      <div class="sec-head">
+        <h2 id="proof-title">The short version</h2>
+        <p class="lede">Fifteen years running operations and programs for large companies — six million square feet of warehouse floor among it. Now I build AI that runs on the machine in front of you, and two of those systems are live: Tia on the Internet Computer, Zo on a local model.</p>
       </div>
+      <ul class="proof">
+        <li><b>15 yrs</b><span>operations and program leadership</span></li>
+        <li><b>6,000,000 sq ft</b><span>of warehouse under my eye</span></li>
+        <li><b>2</b><span>live AI agents of my own</span></li>
+        <li><b>1</b><span>product shipping: Kiln</span></li>
+      </ul>
     </div>
   </section>
 
@@ -420,6 +415,51 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
     </div>
   </section>
 
+
+  <section class="section" id="partner" aria-labelledby="partner-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="partner-title">Partner opportunities</h2>
+        <p class="lede">Two systems here go to a partner rather than a customer. You take the code, staff it and run the business; I build alongside you through launch and hold a share, agreed in writing before any work starts. Neither is waiting on code. Both are waiting on a person to run them.</p>
+      </div>
+      <div class="jobs">
+        <article class="job">
+          <div class="meta"><b>Working pilot</b><span>ICP canisters, local model</span><span>Assistant</span></div>
+          <div>
+            <h3>Tia</h3>
+            <p>Runs entirely on ICP. The assistant, her memory and her chat live in a canister at her own address — no server to keep up, no key to hold — and the interface and logins are built. Three hours of ARC training and 300 anchors in, she holds a twenty-question check. What she does not have is an operator: someone to sit with users, tune her answers and carry support. That is the job, and it is why she is not a consumer product. Take her, staff that, and I build the rest with you.</p>
+            <span class="ask">Ask about the terms</span>
+          </div>
+        </article>
+        <article class="job">
+          <div class="meta"><b>Built, never launched</b><span>Contractors</span><span>Lead recovery</span></div>
+          <div>
+            <h3>Rescue Desk</h3>
+            <p>Proof of concept, not a working demo. The app exists and runs — call-backs, quotes, billing, backups, health checks — but no shop has ever used it, and no live text has gone through: the carrier registration was rejected. None of it has been in front of a paying customer. Take it, file the registration, run the shops, and I help through the launch.</p>
+            <span class="ask">Ask about the terms</span>
+          </div>
+        </article>
+      </div>
+      <div class="rule">
+        <p><strong>Kiln is not on this list.</strong> It is the product, and the work is ordered through it.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <img class="about-photo" src="assets/about.jpg" alt="Brent Waters" width="640" height="853" loading="lazy">
+        <div>
+          <h2 id="about-title">About</h2>
+          <p>Fifteen years running operations and programs at companies you have heard of, six million square feet of warehouse floor among it. Now I build the AI systems I kept wishing someone would hand me.</p>
+          <p>Three ways this page is good to you: hire me, hand me one job to build, or buy Kiln. The first two start with the same email.</p>
+          <p class="about-links"><a class="link-quiet" href="https://www.youtube.com/@ZotiakASMR" target="_blank" rel="noopener">Get to know me on YouTube</a> &middot; <a class="link-quiet" href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="scripts" aria-labelledby="scripts-title">
     <div class="wrap">
@@ -571,20 +611,6 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="about-grid">
-        <img class="about-photo" src="assets/about.jpg" alt="Brent Waters" width="640" height="853" loading="lazy">
-        <div>
-          <h2 id="about-title">About</h2>
-          <p>Fifteen years running operations and programs at companies you have heard of, six million square feet of warehouse floor among it. Now I build the AI systems I kept wishing someone would hand me.</p>
-          <p>Three ways this page is good to you: hire me, hand me one job to build, or buy Kiln. The first two start with the same email.</p>
-          <p class="about-links"><a class="link-quiet" href="https://www.youtube.com/@ZotiakASMR" target="_blank" rel="noopener">Get to know me on YouTube</a> &middot; <a class="link-quiet" href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="start" id="start" aria-labelledby="start-title">
     <div class="wrap">
       <div class="start-grid">
@@ -618,7 +644,7 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
       <a href="#about">About</a>
       <a href="#scripts">Scripts</a>
       <a href="#rescue">Rescue Desk</a>
-      <a href="#services">What I build</a>
+      <a href="#proof">The short version</a>
       <a href="/writing/">Writing</a>
       <a href="https://github.com/brentzotiak" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:brent.zotiak@gmail.com">Email</a>
