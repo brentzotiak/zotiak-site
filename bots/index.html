@@ -93,7 +93,7 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
       <table class="spec">
         <tr><th>Runtime</th><td>Internet Computer — a WASM asset canister in front, Rust canisters for knowledge (KIP), state and skills behind it</td></tr>
         <tr><th>Model</th><td>Trained on her own writing through ARC: 300 anchors</td></tr>
-        <tr><th>Memory</th><td>KIP memory in a canister — not a vector index, which does not work well on the chain — with users, activity and retention in separate databases behind an async queue</td></tr>
+        <tr><th>Memory</th><td>KIP memory in a canister, with users, activity and retention in separate databases behind an async queue</td></tr>
         <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
         <tr><th>Constraint</th><td>On chain, every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
       </table>
