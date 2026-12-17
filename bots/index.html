@@ -113,13 +113,14 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
       <h2>Zo</h2>
       <p class="stack">7B Q4_K_M · llama.cpp · Flask · SQLite anchors</p>
       <div class="piece">
-        <p>A personal AI on the machine in front of me, answering over a plain HTTP API. Trained on 2,595 filtered turns of my own writing, so the voice is his own rather than a prompt's.</p>
+        <p>A personal AI with a personal API. He is hosted by us — not rented from a provider — and answers over a plain HTTP endpoint anything can talk to. Trained on 2,595 filtered turns of my own writing, so the voice is his own rather than a prompt's.</p>
       </div>
       <table class="spec">
         <tr><th>Model</th><td>7B Q4_K_M fine-tune, 4.4 GB on disk</td></tr>
         <tr><th>Runtime</th><td>llama.cpp on a consumer GPU: about 32 tokens a second, 9.5 GB of VRAM, one thread</td></tr>
         <tr><th>Memory</th><td>SQLite anchors that survive restarts, with import and export to plain text so the memory is portable</td></tr>
-        <tr><th>Interface</th><td>A small local page and an OpenAI-shaped API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
+        <tr><th>Interface</th><td>A small page and an OpenAI-shaped API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
+        <tr><th>Hosting</th><td>Our own server, one endpoint per person — the model, the memory and the API all under our control</td></tr>
         <tr><th>Constraint</th><td>Character survives a small model; judgment does not. The honest limit is written into how he is used — the model labels, code holds the numbers</td></tr>
       </table>
     </li>
