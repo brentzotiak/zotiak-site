@@ -97,6 +97,16 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
         <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
         <tr><th>Constraint</th><td>On chain, every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
       </table>
+
+      <p class="stack" style="margin-top:1.6rem">On chain, by the numbers — read from the canisters themselves</p>
+      <table class="spec">
+        <tr><th>Canisters</th><td>5 on the Internet Computer, all running — the front end at <span style="font-family:var(--mono)">or2rw-3aaaa-aaaao-a4urq-cai</span>, plus the KIP and three state canisters</td></tr>
+        <tr><th>State</th><td>136 MB held on chain, the largest of it the knowledge canister at 122 MB</td></tr>
+        <tr><th>Cycles</th><td>20.1 trillion banked, burning about 7.8 billion a day at rest</td></tr>
+        <tr><th>What that costs</th><td>Roughly 33&cent; a month to sit there, and about seven years of runway already paid for</td></tr>
+        <tr><th>Served</th><td>23,374 queries and 40.8 billion instructions spent answering them</td></tr>
+      </table>
+      <p style="margin-top:1rem"><a class="plain" href="https://github.com/brentzotiak/tia-mvp" target="_blank" rel="noopener">Tia's code on GitHub →</a></p>
     </li>
 
     <li>
