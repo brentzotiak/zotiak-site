@@ -88,14 +88,14 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
       <h2>Tia</h2>
       <p class="stack">ICP canisters · Rust · React · WASM · ARC training</p>
       <div class="piece">
-        <p>An assistant that runs entirely on the Internet Computer. Her chat, her memory and the interface live in canisters at her own address; the whole thing is WASM, with no server behind it and no API key to hold.</p>
+        <p>An assistant whose entire stack is on a blockchain. Chat, memory and interface live in canisters on the Internet Computer — WASM, paid in cycles, with no server behind it and no API key to hold. Almost nobody ships an assistant this way: most AI products are a wrapper around somebody else's API.</p>
       </div>
       <table class="spec">
         <tr><th>Runtime</th><td>Internet Computer — a WASM asset canister in front, Rust canisters for knowledge, vector memory and skills behind it</td></tr>
         <tr><th>Model</th><td>Trained on her own writing through ARC: 300 anchors, about three hours of training</td></tr>
         <tr><th>Memory</th><td>Vector memory in a canister; users, activity and retention in separate databases behind an async queue</td></tr>
         <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
-        <tr><th>Constraint</th><td>Every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
+        <tr><th>Constraint</th><td>On chain, every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
       </table>
     </li>
 
