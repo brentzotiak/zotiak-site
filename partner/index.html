@@ -50,6 +50,16 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 @media (max-width:640px){
   .posts a{grid-template-columns:1fr;gap:.4rem}
 }
+/* partner cards */
+.card{border-top:1px solid var(--line);padding:1.9rem 0}
+.card:first-of-type{border-top:none}
+.card h2{margin:0 0 .3rem;font-size:1.35rem}
+.card .status{font:500 .72rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+.rows{margin:0;display:grid;gap:.55rem}
+.row{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;font-size:.95rem}
+.row dt{font:500 .72rem/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.row dd{margin:0;color:var(--soft)}
+@media (max-width:620px){.row{grid-template-columns:1fr;gap:.15rem}}
 </style>
 <style>
 .piece{max-width:68ch}
@@ -65,7 +75,7 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the partner terms</a>
+<a class="skip" href="#main">Skip to the systems</a>
 <header class="site">
   <div class="nav">
     <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
@@ -80,76 +90,68 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 <main id="main" class="wrap">
   <p class="kicker">Partner opportunities</p>
   <h1>Three working systems. One missing job: an operator.</h1>
-  <p class="intro">Everything here is built. What none of them has is somebody whose week is spent selling it, running it and answering the phone for it. That is the job I am handing over — with the code, the write-up and me, through launch, for a share agreed in writing before any work starts.</p>
+  <p class="intro">You take one, staff it and run it as your business. I stay on the build through launch and hold a share, agreed in writing before any work starts. All three are built; none of them has a customer; the thing none of them has is somebody whose week is spent on it.</p>
 
-  <ul class="posts">
-    <li><a href="#tia"><time>Established</time><div><h2>Tia</h2><p>A full assistant running entirely on ICP: memory, tools, a voice and a doctrine of her own, with the interface and logins built. Three hours of ARC training and 300 anchors in, she holds a twenty-question check. She has never had an operator — someone to sit with users, tune answers and carry support.</p></div></a></li>
-    <li id="rescue"><div style="display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.5rem;padding:1.5rem 0;align-items:baseline"><time>Proof of concept</time><div><h2>Rescue Desk</h2><p>Missed-call texting for contractors. The app runs — call-backs, quotes, billing, backups, health checks — but no shop has used it and no live text has gone through: the carrier registration was rejected. Built, never sold, never launched.</p></div></div></li>
-    <li><a href="#kbot"><time>Built, never sold</time><div><h2>KBOT</h2><p>A bot that answers from a company's documents instead of the open web, in their voice, on ICP canisters with no server to babysit. It works today. It has never had a sales motion — it is sold one small team at a time.</p></div></a></li>
-  </ul>
-
-  <div class="terms" style="margin-top:2.4rem">
-    <p><strong>What lands on day one.</strong> The running deployment, the repository, the architecture write-up and the research behind it — plus me, on the build, through launch.</p>
-    <p><strong>What you bring.</strong> A week spent on customers: selling it, running it, answering for it.</p>
-    <p><strong>What I keep.</strong> A share of the business, agreed once in writing before any work starts.</p>
+  <div class="card">
+    <h2>Tia</h2>
+    <p class="status">Working pilot · ICP canisters, Rust, React, WASM</p>
+    <dl class="rows">
+      <div class="row"><dt>Market</dt><dd>Companies that want an assistant they own rather than another seat licence — what they buy today is per-seat chat, or a receptionist's hours.</dd></div>
+      <div class="row"><dt>Money</dt><dd>$99–$299 a month per company. Direct cost is cycles, in single-digit dollars a month. Margin near 90% at ten customers.</dd></div>
+      <div class="row"><dt>Missing</dt><dd>An operator: someone to sit with users, tune the answers she gets wrong and carry support.</dd></div>
+    </dl>
   </div>
 
-  <div class="terms" style="margin-top:2.4rem">
-    <p><strong>Rescue Desk runs today</strong> at app.zotiak.ai — <a class="plain" href="https://app.zotiak.ai/login">the contractor portal</a> and the operator sign-in. There is no paying shop, and no live text has gone through: the carrier registration was rejected.</p>
+  <div class="card">
+    <h2>Rescue Desk</h2>
+    <p class="status">Proof of concept · runs today, never sold</p>
+    <dl class="rows">
+      <div class="row"><dt>Market</dt><dd>Owner-operators of one-to-five crew trade shops — painter, plumber, roofer, HVAC. Today a missed call is a voicemail and a callback at nine at night.</dd></div>
+      <div class="row"><dt>Money</dt><dd>$149–$299 a month per shop. Direct cost is 15–40&cent; a conversation in carrier fees plus a dollar for the number. Margin near 95% at ten shops.</dd></div>
+      <div class="row"><dt>Missing</dt><dd>One shop, one trade, one person running the desk — and a re-filed carrier registration, since the first was rejected.</dd></div>
+    </dl>
   </div>
 
-  <div class="piece" style="margin-top:3rem" id="market">
-    <h2>Market placement</h2>
-    <p>Where each one sits, who pays for it, and what it replaces.</p>
-    <table class="mile">
-      <tr><th>System</th><th>Who pays</th><th>What they use today</th><th>Why this wins</th></tr>
-      <tr><td><b>Rescue Desk</b></td><td>Owner-operator of a one-to-five crew trade shop — painter, plumber, roofer, HVAC</td><td>A voicemail box and a call back at nine at night, or an answering service at a monthly fee and a script</td><td>Not a CRM they will never adopt and not a service: one text back inside ten seconds that turns a missed call into a booked job, priced against one lost job</td></tr>
-      <tr><td><b>Tia</b></td><td>A company that wants an assistant it owns rather than another seat licence</td><td>Per-seat chat subscriptions, or a receptionist's hours</td><td>Runs on ICP with her own memory, voice and doctrine; the knowledge stays in canisters the buyer controls, and she can be corrected without a retrain</td></tr>
-      <tr><td><b>KBOT</b></td><td>A small team with a website and a pile of documents</td><td>A chatbot widget subscription, or nothing at all</td><td>Answers from their documents, in their voice, with no server to keep up and no per-seat API bill</td></tr>
-    </table>
-    <p style="margin-top:1rem">Unpriced on purpose: a partner sets the price for the market they know. The one number that is fixed is what the share is written against — the business it becomes, agreed before work starts.</p>
-  </div>
-
-  <div class="piece" style="margin-top:3rem" id="profit">
-    <h2>Estimated profitability</h2>
-    <p>Estimates, not results: nobody has paid for any of these yet. The numbers are what the infrastructure actually costs, priced against what the market already charges for the same job.</p>
-    <table class="mile">
-      <tr><th>System</th><th>Price, per customer</th><th>Direct cost, per month</th><th>Gross margin</th><th>What eats it</th></tr>
-      <tr><td><b>Rescue Desk</b></td><td>$149–$299 per shop</td><td>About 15–40&cent; a conversation in carrier fees, plus a dollar for the number and a few cents of hosting</td><td>~95% at ten shops</td><td>Support, not infrastructure: every new shop is a few hours of setup and a phone call</td></tr>
-      <tr><td><b>Tia</b></td><td>$99–$299 per company, or a one-off licence</td><td>ICP cycles measured in dollars a month, not tens of dollars</td><td>~90% at ten customers</td><td>Tuning and support hours — the reason she needs an operator</td></tr>
-      <tr><td><b>KBOT</b></td><td>$49–$149 per site</td><td>Cycles, plus about two hours of setup per customer</td><td>~90% at ten sites</td><td>Sales to small teams, one at a time</td></tr>
-    </table>
-    <p style="margin-top:1rem">Break-even is not the hard part: ten customers at these prices covers everything these systems cost to run, several times over. The hard part is the tenth customer, and that is the job being sold.</p>
+  <div class="card">
+    <h2>KBOT</h2>
+    <p class="status">Built, never sold · ICP canisters, site widget</p>
+    <dl class="rows">
+      <div class="row"><dt>Market</dt><dd>Small teams with a website and a pile of documents. Today they buy a chatbot widget subscription, or have nothing.</dd></div>
+      <div class="row"><dt>Money</dt><dd>$49–$149 a month per site. Direct cost is cycles plus about two hours of setup. Margin near 90% at ten sites.</dd></div>
+      <div class="row"><dt>Missing</dt><dd>Sales to small teams, one at a time — a motion, not a build.</dd></div>
+    </dl>
   </div>
 
   <div class="piece" style="margin-top:3rem">
-    <h2>Where each one actually is</h2>
+    <h2>Milestones</h2>
     <table class="mile">
       <tr><th>System</th><th>Now</th><th>Next</th><th>Launch needs</th></tr>
       <tr><td><b>Tia</b></td><td>Live on ICP, logins work, twenty-question check passes</td><td>Give her to ten strangers and watch what breaks</td><td>An operator with hours for users and support</td></tr>
-      <tr><td><b>Rescue Desk</b></td><td>App runs end to end; no paying shop; no live texts</td><td>Re-file the carrier registration against a page they accept</td><td>One trade, one shop, one person to run the desk</td></tr>
+      <tr><td><b>Rescue Desk</b></td><td>App runs end to end; no paying shop; no live texts</td><td>Re-file the carrier registration against a page they accept</td><td>One trade, one shop, one person on the desk</td></tr>
       <tr><td><b>KBOT</b></td><td>Works; canisters live; nobody has bought it</td><td>Three named small teams, three installs</td><td>Someone who likes selling to small teams</td></tr>
     </table>
+    <p style="margin-top:1rem;color:var(--muted)">Break-even is not the hard part. Ten customers at these prices covers what all three cost to run, several times over. The tenth customer is the job.</p>
   </div>
 
-  <div class="piece" style="margin-top:3rem" id="paper">
+  <div class="piece" style="margin-top:3rem">
     <p class="kicker">White paper</p>
     <h2 style="margin-bottom:1rem">The software is done. The operator isn't.</h2>
-    <p>Every system below the fold works. None of them has a customer. That is not a coincidence, and it is not a coding problem.</p>
+    <p>Every system above works. None of them has a customer. That is not a coincidence, and it is not a coding problem.</p>
     <p>The pattern is the same three times. Something gets built, tested end to end, and then stops at the edge of the last mile — the part that is a person's week rather than a build: answering the same question from a new user, tuning an answer that landed badly, filing a form with a carrier, calling a shop that has not called back.</p>
     <p>I can do that work. I cannot do it at the same time as building, and I can only do either at the pace one person has. So the systems sit at the last mile, finished and unused, which reads from the outside like a portfolio and from the inside like a queue.</p>
     <p>The honest conclusion is not "build more features". It is that the scarce thing is the operator, not the software — and that is the part you can buy here cheaper than you can build it. A partner brings the week; I bring working systems, the build hours and the paper trail. Neither side ships alone, and the share reflects exactly that.</p>
-    <p>What a partner gets: the code, the deployment that already runs, the write-up and the research, and my hands on the build through launch. What I keep: a share of the business it becomes, agreed once, in writing, before any work starts. What I do not sell: Kiln. That is the product, and the work is ordered through it.</p>
     <p>If you are the person who would run one of these, the first conversation is short: which one, and what your first month looks like. The alternatives — commissioning the same thing, or hiring a team to build it — start at months and five figures. This starts at a call.</p>
   </div>
 
   <div class="terms">
-    <p><strong>The share, stated plainly.</strong> Negotiated once, written into the contract before any work starts, and never published here. The market position and the research come with it either way.</p>
-    <p><a class="plain" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20partner%20—%20which%20one">Start that conversation</a></p>
+    <p><strong>What lands on day one.</strong> The running deployment, the repository, the architecture write-up and the research behind it — plus me, on the build, through launch.</p>
+    <p><strong>What you bring.</strong> A week spent on customers: selling it, running it, answering for it.</p>
+    <p><strong>What I keep.</strong> A share of the business, negotiated once and written into the contract before any work starts.</p>
+    <p><a class="plain" href="mailto:brent.zotiak@gmail.com?subject=Zotiak%20partner%20—%20which%20one">Start that conversation →</a></p>
   </div>
 </main>
 <footer class="foot wrap">
-  <a href="/">Zotiak.Ai</a><a href="/#kiln">Kiln</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+  <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
 </footer>
 </body>
 </html>
