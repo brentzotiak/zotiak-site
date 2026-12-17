@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tia — tech stack | Zotiak.Ai</title>
+<meta name="description" content="The stack behind Tia: ICP canisters, Rust, React, WASM, KIP memory, and what it costs on chain.">
+<meta property="og:title" content="Inside the bots — Zotiak.Ai">
+<meta property="og:description" content="The stack behind Tia: ICP canisters, Rust, React, WASM, KIP memory, and what it costs on chain.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EAE9E2">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B1E19'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='38' font-weight='700' fill='%23F7F6EF' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EAE9E2;--panel:#F7F6EF;--ink:#1B1E19;--soft:#3A4038;--muted:#545A51;--line:#C9C9BC;--accent:#A8341B;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:1.02rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.site{position:sticky;top:0;z-index:20;background:rgba(234,233,226,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.95rem;max-width:1160px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.035em;font-size:1.15rem;text-decoration:none;line-height:1}
+.mark span{color:var(--accent)}
+.nav a.plain{color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav a.plain:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.03em;text-wrap:balance;margin:0}
+main{padding-block:clamp(2.4rem,5vw,4rem) clamp(3rem,6vw,5rem)}
+.kicker{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.1rem}
+h1{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.2rem);line-height:1.03;letter-spacing:-.035em;margin-bottom:1rem}
+.intro{color:var(--soft);max-width:52ch;margin:0 0 2.8rem}
+.posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.posts li{border-bottom:1px solid var(--line)}
+.posts a{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.5rem;padding:1.5rem 0;text-decoration:none;color:inherit;align-items:baseline}
+.posts a:hover h2{color:var(--accent)}
+.posts time{font:500 .74rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.35rem}
+.posts p{margin:0;color:var(--muted);font-size:.94rem;max-width:56ch}
+.foot{border-top:1px solid var(--line);padding-block:1.6rem 2.4rem;font-size:.84rem;color:var(--muted)}
+.foot a{color:var(--soft);margin-right:1rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--panel);padding:.6rem 1rem;z-index:100}
+@media (max-width:640px){
+  .posts a{grid-template-columns:1fr;gap:.4rem}
+}
+.spec{width:100%;border-collapse:collapse;margin:1rem 0 0;font-size:.9rem}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:.5rem .9rem .5rem 0;border-top:1px solid var(--line)}
+.spec th{width:9rem;font:500 .72rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:none}
+.spec td{color:var(--soft)}
+</style>
+<style>
+.piece{max-width:70ch}
+.piece h3{font-family:var(--display);font-size:1.22rem;letter-spacing:-.02em;margin:1.8rem 0 .5rem}
+.piece p{margin:0 0 .9rem;color:var(--soft)}
+.stack{font:500 .78rem/1.6 var(--mono);color:var(--muted);margin:0 0 1rem;letter-spacing:.02em}
+.cards{list-style:none;margin:2rem 0 0;padding:0}
+.cards > li{border-top:1px solid var(--line);padding:1.8rem 0}
+.cards > li:first-child{border-top:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the specs</a>
+<header class="site">
+  <div class="nav">
+    <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
+    <nav aria-label="Primary" style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center">
+      <a class="plain" href="/">Kiln</a>
+      <a class="plain" href="/bots/">Zotiak AI bots</a>
+      <a class="plain" href="/partner/">Partner opportunities</a>
+      <a class="plain" href="/writing/">Articles</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <p class="kicker">Tech stack</p>
+  <h1>Tia runs entirely on a blockchain.</h1>
+  <p class="intro">Canisters, WASM and KIP memory — plus the numbers read off the chain itself.</p>
+  <ul class="cards">
+<li>
+      <h2>Tia</h2>
+      <p class="stack">ICP canisters · Rust · React · WASM · ARC training</p>
+      <div class="piece">
+        <p>An assistant whose entire stack is on a blockchain. Chat, memory and interface live in canisters on the Internet Computer — WASM, paid in cycles, with no server behind it and no API key to hold. Almost nobody ships an assistant this way: most AI products are a wrapper around somebody else's API.</p>
+      </div>
+      <table class="spec">
+        <tr><th>Runtime</th><td>Internet Computer — a WASM asset canister in front, Rust canisters for knowledge (KIP), state and skills behind it</td></tr>
+        <tr><th>Model</th><td>Trained on her own writing through ARC: 300 anchors</td></tr>
+        <tr><th>Memory</th><td>KIP memory in a canister, with users, activity and retention in separate databases behind an async queue</td></tr>
+        <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
+        <tr><th>Constraint</th><td>On chain, every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
+      </table>
+
+      <p class="stack" style="margin-top:1.6rem">On chain, by the numbers — read from the canisters themselves</p>
+      <table class="spec">
+        <tr><th>Canisters</th><td>5 on the Internet Computer, all running — the front end at <span style="font-family:var(--mono)">or2rw-3aaaa-aaaao-a4urq-cai</span>, plus the KIP and three state canisters</td></tr>
+        <tr><th>State</th><td>136 MB held on chain, the largest of it the knowledge canister at 122 MB</td></tr>
+        <tr><th>Cycles</th><td>20.1 trillion banked, burning about 7.8 billion a day at rest</td></tr>
+        <tr><th>What that costs</th><td>Roughly 33&cent; a month to sit there, and about seven years of runway already paid for</td></tr>
+        <tr><th>Served</th><td>23,374 queries and 40.8 billion instructions spent answering them</td></tr>
+      </table>
+      <p style="margin-top:1rem"><a class="plain" href="https://github.com/brentzotiak/tia-mvp" target="_blank" rel="noopener">Tia's code on GitHub →</a></p>
+    </li>
+  </ul>
+  <p style="margin-top:1.6rem"><a class="plain" href="/bots/">← Both bots</a></p>
+</main>
+<footer class="foot wrap">
+  <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+</footer>
+</body>
+</html>

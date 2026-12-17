@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside the bots — Tia and Zo | Zotiak.Ai</title>
-<meta name="description" content="An inside look at the Zotiak bots: what they run on, how they were built, and the code behind them.">
+<title>Tech stacks — Zotiak.Ai</title>
+<meta name="description" content="The tech stacks Zotiak builds: Tia on ICP canisters, Zo on llama.cpp with a personal API.">
 <meta property="og:title" content="Inside the bots — Zotiak.Ai">
-<meta property="og:description" content="An inside look at the Zotiak bots: what they run on, how they were built, and the code behind them.">
+<meta property="og:description" content="The tech stacks Zotiak builds: Tia on ICP canisters, Zo on llama.cpp with a personal API.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#EAE9E2">
 
@@ -66,7 +66,7 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the builds</a>
+<a class="skip" href="#main">Skip to the specs</a>
 <header class="site">
   <div class="nav">
     <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
@@ -79,53 +79,13 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
   </div>
 </header>
 <main id="main" class="wrap">
-  <p class="kicker">Inside the bots</p>
+  <p class="kicker">Tech stack</p>
   <h1>The tech stacks Zotiak builds.</h1>
-  <p class="intro">Two systems, both running: one entirely on a blockchain, one hosted with a personal API. Here is what each is built on, what it costs to run, and where the code lives.</p>
-
-  <ul class="cards">
-    <li>
-      <h2>Tia</h2>
-      <p class="stack">ICP canisters · Rust · React · WASM · ARC training</p>
-      <div class="piece">
-        <p>An assistant whose entire stack is on a blockchain. Chat, memory and interface live in canisters on the Internet Computer — WASM, paid in cycles, with no server behind it and no API key to hold. Almost nobody ships an assistant this way: most AI products are a wrapper around somebody else's API.</p>
-      </div>
-      <table class="spec">
-        <tr><th>Runtime</th><td>Internet Computer — a WASM asset canister in front, Rust canisters for knowledge (KIP), state and skills behind it</td></tr>
-        <tr><th>Model</th><td>Trained on her own writing through ARC: 300 anchors</td></tr>
-        <tr><th>Memory</th><td>KIP memory in a canister, with users, activity and retention in separate databases behind an async queue</td></tr>
-        <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
-        <tr><th>Constraint</th><td>On chain, every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
-      </table>
-
-      <p class="stack" style="margin-top:1.6rem">On chain, by the numbers — read from the canisters themselves</p>
-      <table class="spec">
-        <tr><th>Canisters</th><td>5 on the Internet Computer, all running — the front end at <span style="font-family:var(--mono)">or2rw-3aaaa-aaaao-a4urq-cai</span>, plus the KIP and three state canisters</td></tr>
-        <tr><th>State</th><td>136 MB held on chain, the largest of it the knowledge canister at 122 MB</td></tr>
-        <tr><th>Cycles</th><td>20.1 trillion banked, burning about 7.8 billion a day at rest</td></tr>
-        <tr><th>What that costs</th><td>Roughly 33&cent; a month to sit there, and about seven years of runway already paid for</td></tr>
-        <tr><th>Served</th><td>23,374 queries and 40.8 billion instructions spent answering them</td></tr>
-      </table>
-      <p style="margin-top:1rem"><a class="plain" href="https://github.com/brentzotiak/tia-mvp" target="_blank" rel="noopener">Tia's code on GitHub →</a></p>
-    </li>
-
-    <li>
-      <h2>Zo</h2>
-      <p class="stack">7B Q4_K_M · llama.cpp · Flask · SQLite anchors</p>
-      <div class="piece">
-        <p>A personal AI with a personal API. He is hosted by us — not rented from a provider — and answers over a plain HTTP endpoint anything can talk to. Trained on 2,595 filtered turns of my own writing, so the voice is his own rather than a prompt's.</p>
-      </div>
-      <table class="spec">
-        <tr><th>Model</th><td>7B Q4_K_M fine-tune, 4.4 GB on disk</td></tr>
-        <tr><th>Runtime</th><td>llama.cpp on a consumer GPU: about 32 tokens a second, 9.5 GB of VRAM, one thread</td></tr>
-        <tr><th>Memory</th><td>SQLite anchors that survive restarts, with import and export to plain text so the memory is portable</td></tr>
-        <tr><th>Interface</th><td>A small page and an OpenAI-shaped API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
-        <tr><th>Hosting</th><td>Our own server, one endpoint per person — the model, the memory and the API all under our control</td></tr>
-        <tr><th>Constraint</th><td>Character survives a small model; judgment does not. The honest limit is written into how he is used — the model labels, code holds the numbers</td></tr>
-      </table>
-    </li>
+  <p class="intro">Two systems, both running: one entirely on a blockchain, one hosted with a personal API. Pick one for the stack, the size, the constraints and the code.</p>
+  <ul class="posts">
+    <li><a href="/bots/tia/"><time>On chain</time><div><h2>Tia</h2><p>ICP canisters, Rust, React, WASM — five canisters running, 136 MB of state on chain, 20.1 trillion cycles banked and about 33&cent; a month to sit there.</p></div></a></li>
+    <li><a href="/bots/zo/"><time>Hosted</time><div><h2>Zo</h2><p>A 7B Q4 fine-tune on 2,595 turns of my own writing, on llama.cpp at 32 tokens a second, with SQLite anchors and a personal API.</p></div></a></li>
   </ul>
-
 </main>
 <footer class="foot wrap">
   <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
