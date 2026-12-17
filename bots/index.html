@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zotiak AI bots — Tia, Zo, KBOT | Zotiak.Ai</title>
-<meta name="description" content="Three working agents: what they are, what they run on, and what each one actually does.">
-<meta property="og:title" content="Zotiak AI bots — Tia, Zo, KBOT | Zotiak.Ai">
-<meta property="og:description" content="Three working agents: what they are, what they run on, and what each one actually does.">
+<title>Inside the bots — Tia and Zo | Zotiak.Ai</title>
+<meta name="description" content="An inside look at the Zotiak bots: what they run on, how they were built, and the code behind them.">
+<meta property="og:title" content="Inside the bots — Zotiak.Ai">
+<meta property="og:description" content="An inside look at the Zotiak bots: what they run on, how they were built, and the code behind them.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#EAE9E2">
 
@@ -66,7 +66,7 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<a class="skip" href="#main">Skip to the builds</a>
 <header class="site">
   <div class="nav">
     <a class="mark" href="/">ZOTIAK<span>.AI</span></a>
@@ -79,66 +79,55 @@ h2{font-size:clamp(1.2rem,1.05rem + .7vw,1.5rem);line-height:1.2;margin-bottom:.
   </div>
 </header>
 <main id="main" class="wrap">
-  <p class="kicker">Zotiak AI bots</p>
-  <h1>Three agents that work, and what is inside them.</h1>
-  <p class="intro">None of these is a mock-up. One runs on the Internet Computer, one on a graphics card in a back room, one on canisters with a widget in front. Here is the honest tech breakdown of each.</p>
+  <p class="kicker">Inside the bots</p>
+  <h1>What is actually inside the bots I build.</h1>
+  <p class="intro">Nothing here is for sale. These are my own systems, built end to end — model, memory, interface, deployment — and this is the honest look at what it took: the stack, the size, the constraints, and the code you can read.</p>
+
   <ul class="cards">
     <li>
       <h2>Tia</h2>
-      <p class="stack">ICP canisters · Rust · React · WASM</p>
+      <p class="stack">ICP canisters · Rust · React · WASM · ARC training</p>
       <div class="piece">
-        <p>An assistant that runs entirely on the Internet Computer. Her chat, her memory and the interface live in canisters at her own address; the whole thing is WASM, with no server behind it to keep up and no API key to hold.</p>
-        <p>Three Rust canisters hold knowledge, vector memory and skills, with separate databases for users, activity and games behind an async write queue. The front end is React talking to the canisters directly. Her voice is a small model trained on her own writing through ARC — three hours and 300 anchors in, she holds a twenty-question check — and she can be corrected in conversation without a retrain.</p>
-        <p>What it costs: cycles, not a monthly seat. What it needs: an operator.</p>
+        <p>An assistant that runs entirely on the Internet Computer. Her chat, her memory and the interface live in canisters at her own address; the whole thing is WASM, with no server behind it and no API key to hold.</p>
+      </div>
       <table class="spec">
-        <tr><th>Runtime</th><td>Internet Computer — the app itself is a WASM asset canister, with Rust canisters for knowledge, vector memory and skills behind it</td></tr>
-        <tr><th>Model</th><td>A small model trained on her own writing through ARC: 300 anchors, about three hours of training, a twenty-question check she holds</td></tr>
+        <tr><th>Runtime</th><td>Internet Computer — a WASM asset canister in front, Rust canisters for knowledge, vector memory and skills behind it</td></tr>
+        <tr><th>Model</th><td>Trained on her own writing through ARC: 300 anchors, about three hours of training</td></tr>
         <tr><th>Memory</th><td>Vector memory in a canister; users, activity and retention in separate databases behind an async queue</td></tr>
         <tr><th>Interface</th><td>React in the browser talking to canisters directly; logins built and working</td></tr>
-        <tr><th>Correction</th><td>Corrected in conversation — the correction sticks without a retrain</td></tr>
-        <tr><th>Costs</th><td>Cycles per request, not a per-seat subscription</td></tr>
+        <tr><th>Constraint</th><td>Every answer is a cycle, and an update call is bounded by the instruction budget — so the work had to be split into messages the chain can afford</td></tr>
       </table>
-      </div>
     </li>
+
     <li>
       <h2>Zo</h2>
       <p class="stack">7B Q4_K_M · llama.cpp · Flask · SQLite anchors</p>
       <div class="piece">
-        <p>A personal AI on the machine in front of me, answering over a plain HTTP API. The model is a 7B fine-tune on 2,595 filtered turns of my own corpus — his own voice, his own history — running in llama.cpp at about 32 tokens a second on a consumer GPU, with a small page and an OpenAI-shaped API in front of it.</p>
-        <p>What he remembers lives in a SQLite anchor store that survives restarts, with import and export to plain text so the memory is mine and portable. He is the proof that a small trained model can hold a character, and the honest limit that it holds voice better than judgment.</p>
-        <p>Not for sale. It is the reference build that Kiln's packs come from.</p>
+        <p>A personal AI on the machine in front of me, answering over a plain HTTP API. Trained on 2,595 filtered turns of my own writing, so the voice is his own rather than a prompt's.</p>
+      </div>
       <table class="spec">
-        <tr><th>Model</th><td>7B Q4_K_M, a fine-tune on 2,595 filtered turns of one person's own writing — 4.4 GB on disk</td></tr>
+        <tr><th>Model</th><td>7B Q4_K_M fine-tune, 4.4 GB on disk</td></tr>
         <tr><th>Runtime</th><td>llama.cpp on a consumer GPU: about 32 tokens a second, 9.5 GB of VRAM, one thread</td></tr>
-        <tr><th>Memory</th><td>SQLite anchors that survive restarts, with import and export to plain text</td></tr>
-        <tr><th>Interface</th><td>A small local page and an OpenAI-shaped HTTP API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
-        <tr><th>Where</th><td>A back room, not a datacentre; nothing leaves the machine</td></tr>
-        <tr><th>Costs</th><td>Electricity and one GPU. No API bill, no per-message charge</td></tr>
+        <tr><th>Memory</th><td>SQLite anchors that survive restarts, with import and export to plain text so the memory is portable</td></tr>
+        <tr><th>Interface</th><td>A small local page and an OpenAI-shaped API at <span style="font-family:var(--mono)">/v1/chat</span></td></tr>
+        <tr><th>Constraint</th><td>Character survives a small model; judgment does not. The honest limit is written into how he is used — the model labels, code holds the numbers</td></tr>
       </table>
-      </div>
-    </li>
-    <li>
-      <h2>KBOT</h2>
-      <p class="stack">ICP canisters · site widget</p>
-      <div class="piece">
-        <p>A knowledge bot you drop into a site. It answers from the company's own documents rather than the open web, keeps the answer in their voice, and runs on ICP canisters, so a small team never has to babysit a server to keep it up.</p>
-        <p>Documents go in, a vector index is built in a canister, and every answer cites the document it came from. Costs are cycles; the failure mode is a wrong answer with a citation, not a server going down at midnight.</p>
-        <p>It works. It has never been sold — that is the open job, and it belongs to a partner.</p>
-      <table class="spec">
-        <tr><th>Runtime</th><td>ICP canisters — a vector index and the answering logic live on chain</td></tr>
-        <tr><th>Inputs</th><td>The company's own documents; each answer cites the document it came from</td></tr>
-        <tr><th>Interface</th><td>A widget embedded in any site; no build step for the customer</td></tr>
-        <tr><th>Where</th><td>Canisters, so there is no server for a small team to keep up</td></tr>
-        <tr><th>Costs</th><td>Cycles; the failure mode is a wrong answer with a citation, not an outage</td></tr>
-      </table>
-      </div>
     </li>
   </ul>
-  <div class="terms" style="margin-top:2.4rem"><p><strong>Two of these are open to a partner.</strong> <a class="plain" href="/partner/">The terms, the milestones and the market placement →</a></p></div>
 
+  <div class="piece" style="margin-top:3rem">
+    <h2>What you can read</h2>
+    <p>The code behind these, plus the site itself:</p>
+    <ul class="cards" style="margin-top:1rem">
+      <li><a class="plain" href="https://github.com/brentzotiak/tia-mvp" target="_blank" rel="noopener">tia-mvp</a> — Tia's canisters and client</li>
+      <li><a class="plain" href="https://github.com/brentzotiak/zotiak-site" target="_blank" rel="noopener">zotiak-site</a> — this site, hand-built, no framework</li>
+      <li><a class="plain" href="https://github.com/brentzotiak/rescue-desk-legal" target="_blank" rel="noopener">rescue-desk-legal</a> — the SMS program terms and privacy pages</li>
+    </ul>
+    <p style="margin-top:1rem;color:var(--muted)">Kiln, Zo and the ICP work are private while they are in flight. Ask and I will walk you through any of them.</p>
+  </div>
 </main>
 <footer class="foot wrap">
-  <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/#kiln">Work with me</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
+  <a href="/">Zotiak.Ai</a><a href="/bots/">Bots</a><a href="/partner/">Partner</a><a href="/writing/">Articles</a><a href="mailto:brent.zotiak@gmail.com">brent.zotiak@gmail.com</a>
 </footer>
 </body>
 </html>
