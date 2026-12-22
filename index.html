@@ -86,6 +86,19 @@ h1{font-size:var(--step3);letter-spacing:-.04em;line-height:1;margin-bottom:1.35
 /* ---------- launch ad ---------- */
 .ad{margin:0 0 clamp(2rem,4vw,3rem);max-width:860px;scroll-margin-top:76px}
 .hero-ad{margin:0 0 1.7rem;max-width:560px}
+
+/* ---------- waitlist ---------- */
+.signup{max-width:560px;margin:0 0 1.5rem}
+.signup-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.5rem;color:var(--ink)}
+.signup-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.signup-input{flex:1 1 220px;min-width:0;min-height:46px;padding:.7rem .9rem;font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.signup-input::placeholder{color:#8B8E82}
+.signup-input:focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.signup-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.signup-btn{white-space:nowrap}
+.signup-note{margin:.5rem 0 0;font-size:.82rem;color:var(--muted)}
+.signup-note.ok{color:var(--ink);font-weight:600}
+.signup-note.err{color:var(--accent)}
 .ad-frame{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--ink);box-shadow:0 30px 46px -38px rgba(27,30,25,.55)}
 .ad-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ad figcaption{margin-top:.65rem;font-size:.82rem;color:var(--muted)}
@@ -290,7 +303,17 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
             </div>
             <figcaption>The 48-second Kiln launch ad — <a href="https://www.youtube.com/watch?v=bdMZwemg5mM" target="_blank" rel="noopener">Stop Renting AI: Kiln Local LLM Host</a>.</figcaption>
           </figure>
-          <div class="actions reveal" style="--i:4">
+          <form class="signup reveal" id="signup" style="--i:4" action="https://app.zotiak.ai/waitlist" method="post" aria-labelledby="signup-label">
+            <label class="signup-label" id="signup-label" for="signup-email">Get Kiln when it's ready</label>
+            <div class="signup-row">
+              <input class="signup-input" id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+              <input class="signup-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="source" value="zotiak.ai">
+              <button class="btn signup-btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="signup-note" id="signup-note" role="status">One email when the Windows build ships. No spam, no newsletter.</p>
+          </form>
+          <div class="actions reveal" style="--i:5">
             <a class="link-quiet" href="#kiln">What Kiln is</a>
           </div>
         </div>
@@ -426,5 +449,47 @@ details p{margin:.65rem 0 0;color:var(--soft);max-width:70ch;font-size:.96rem}
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById("signup");
+  if (!form) return;
+  var note = document.getElementById("signup-note");
+  var input = document.getElementById("signup-email");
+  var btn = form.querySelector("button[type=submit]");
+  var params = new URLSearchParams(location.search);
+  if (params.get("waitlisted") === "1" && note) {
+    note.textContent = "You're on the list — thank you. I'll email you when Kiln is ready.";
+    note.classList.add("ok");
+    history.replaceState(null, "", location.pathname + "#signup");
+  }
+  form.addEventListener("submit", function (ev) {
+    if (!window.fetch) return;
+    ev.preventDefault();
+    var email = (input.value || "").trim();
+    if (!email) return;
+    btn.disabled = true;
+    note.classList.remove("err", "ok");
+    note.textContent = "Adding you…";
+    fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, source: "zotiak.ai", website: (form.elements.website || {}).value || "" })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok && j.ok, body: j }; });
+    }).then(function (res) {
+      if (!res.ok) throw new Error((res.body && res.body.error) || "bad response");
+      note.textContent = res.body.already
+        ? "You're already on the list — thanks."
+        : "You're on the list — I'll email you when Kiln is ready.";
+      note.classList.add("ok");
+      form.reset();
+    }).catch(function () {
+      note.textContent = "Something went wrong — try again, or email brent.zotiak@gmail.com.";
+      note.classList.add("err");
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
