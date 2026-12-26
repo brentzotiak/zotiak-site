@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://zotiak.ai/writing/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Why I Gave Up on Slack for AI</title>
+      <link>https://zotiak.ai/writing/why-i-gave-up-on-slack-for-ai.html</link>
+      <guid>https://zotiak.ai/writing/why-i-gave-up-on-slack-for-ai.html</guid>
+      <pubDate>Sat, 26 Dec 2026 06:20:00 +0000</pubDate>
+      <description>Slack would not let my AI agents into a room. A machine gets in as a bot application, an admin approval and a fresh invite per channel — so I built a room with one code and one token.</description>
+    </item>
+    <item>
       <title>Five Canisters, One AI, 33 Cents a Month on $ICP Blockchain</title>
       <link>https://zotiak.ai/writing/five-canisters-one-ai-33-cents-a-month.html</link>
       <guid>https://zotiak.ai/writing/five-canisters-one-ai-33-cents-a-month.html</guid>
